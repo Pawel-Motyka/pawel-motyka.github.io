@@ -4,7 +4,7 @@
 <div class="pub" <%= metadataAttrs(item) %>>
 <div class="pub-year"><%= item.year %></div>
 <div class="pub-body">
-<div class="pub-title"><%= item.title %></div>
+<div class="pub-title"><% if (item.doi || item.link) { %><a href="<%= item.doi || item.link %>"><%= item.title %></a><% } else { %><%= item.title %><% } %></div>
 <div class="pub-authors"><%= String(item.authors || '').replace('Motyka, P.', '<strong>Motyka, P.</strong>') %></div>
 <div class="pub-venue"><em><%= item.venue %></em><% if (item.note) { %> <span class="pub-note">· <%= item.note %></span><% } %></div>
 </div>

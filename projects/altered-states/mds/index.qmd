@@ -6,7 +6,7 @@ page-layout: full
 
 ```{=html}
 <div class="pm-wide">
-<div class="crumbs"><a href="/projects.html">Projects</a> / <a href="/projects/altered-states/">Mapping the space of altered states</a> / Dissimilarity ratings</div>
+<div class="crumbs"><a href="/projects.html">Projects</a> / <a href="/projects/altered-states/">Mapping altered states of consciousness</a> / Dissimilarity ratings</div>
 <h1 class="pm-h1">Mapping the space of altered states of consciousness</h1>
 <p class="byline"><strong>Paweł Motyka</strong>, Paweł Orłowski, Michał Gacka</p>
 <div class="row-links">
@@ -15,8 +15,8 @@ page-layout: full
 </div>
 
 <figure class="fig narrow">
-  <img class="plot" src="/assets/projects/mds-map2d-legend.webp" alt="Two-dimensional MDS model of altered states">
-  <figcaption class="fig-cap">Two-dimensional MDS model (stress = 0.13). The first axis is interpreted as reality alteration, the second as the inhibition–stimulation spectrum.</figcaption>
+  <img class="plot" src="/assets/projects/mds-map2d-labels.webp" alt="Two-dimensional MDS model of altered states">
+  <figcaption class="fig-cap">Two-dimensional MDS model (stress = 0.13): sense of reality alteration (horizontal) and stimulation–inhibition (vertical). Circle size shows stress per state.</figcaption>
 </figure>
 
 <div class="label">Abstract</div>

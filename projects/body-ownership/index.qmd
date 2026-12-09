@@ -1,16 +1,16 @@
 ---
-title: "Touch and proprioception in body ownership"
-pagetitle: "Touch and proprioception in body ownership"
+title: "Proprioception and touch in body ownership"
+pagetitle: "Proprioception and touch in body ownership"
 page-layout: full
 ---
 
 ```{=html}
 <div class="pm-wide">
-<div class="crumbs"><a href="/projects.html">Projects</a> / Project 5</div>
-<h1 class="pm-h1">Touch and proprioception in body ownership</h1>
+<div class="crumbs"><a href="/projects.html">Projects</a></div>
+<h1 class="pm-h1">Proprioception and touch in body ownership</h1>
 
 <section class="paper">
-  <h2 class="paper-title">Tactile information counteracts the attenuation of rubber hand illusion attributable to increased visuo-proprioceptive divergence</h2>
+  <h2 class="paper-title"><a href="https://doi.org/10.1371/journal.pone.0244594">Tactile information counteracts the attenuation of rubber hand illusion attributable to increased visuo-proprioceptive divergence</a></h2>
   <div class="paper-meta">Litwin, P., Zybura, B., &amp; <strong>Motyka, P.</strong></div>
   <div class="paper-venue">PLoS ONE, 2020</div>
   <div class="row-links">
@@ -28,7 +28,7 @@ page-layout: full
 </section>
 
 <section class="paper">
-  <h2 class="paper-title">Proprioceptive precision and degree of visuo-proprioceptive discrepancy do not influence the strength of the rubber hand illusion</h2>
+  <h2 class="paper-title"><a href="https://doi.org/10.1177/0301006619865189">Proprioceptive precision and degree of visuo-proprioceptive discrepancy do not influence the strength of the rubber hand illusion</a></h2>
   <div class="paper-meta"><strong>Motyka, P.</strong>, &amp; Litwin, P.</div>
   <div class="paper-venue">Perception, 2019</div>
   <div class="row-links">

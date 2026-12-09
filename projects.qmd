@@ -11,50 +11,40 @@ page-layout: full
   <a class="proj-card major" href="/projects/altered-states/">
     <div class="proj-thumb"><img src="/assets/projects/mds-tsne.webp" alt="t-SNE map of substance-induced states"></div>
     <div class="proj-body">
-      <div class="proj-num">Project 1 · 2 studies</div>
       <div class="proj-title">Mapping the space of altered states of consciousness</div>
       <p class="proj-desc">The space of altered states reconstructed from dissimilarity ratings between substance-induced experiences and from first-person hallucination narratives.</p>
-      <div class="proj-meta">Working manuscripts</div>
     </div>
   </a>
 
   <a class="proj-card major" href="/projects/vr-hallucinations/">
     <div class="proj-thumb"><img src="/assets/projects/hall-frame.webp" alt="Deep-Dream hallucination of a city street"></div>
     <div class="proj-body">
-      <div class="proj-num">Project 2</div>
       <div class="proj-title">Inducing altered states with simulated hallucinations in VR</div>
       <p class="proj-desc">Stereoscopic, parametrically varied and gaze-contingent hallucinations of the Hallucination Machine and their subjective and physiological effects.</p>
-      <div class="proj-meta">Working manuscript</div>
     </div>
   </a>
 
   <a class="proj-card major" href="/projects/sensorimotor/">
     <div class="proj-thumb"><img src="/assets/projects/move-treadmill.webp" alt="Participant walking on a treadmill in VR next to an optic-flow tunnel"></div>
     <div class="proj-body">
-      <div class="proj-num">Project 3 · 3 papers</div>
       <div class="proj-title">Sensorimotor influences on visual awareness</div>
       <p class="proj-desc">Hand movements and walking as factors shaping conscious access to visual stimuli under continuous flash suppression and binocular rivalry in VR.</p>
-      <div class="proj-meta">2021–2025</div>
     </div>
   </a>
 
   <a class="proj-card minor" href="/projects/cardiac/">
     <div class="proj-thumb"><img src="/assets/projects/thumb-cardiac.webp" alt="Threatening animal briefly displayed in a virtual room"></div>
     <div class="proj-body">
-      <div class="proj-num">Project 4 · 2 papers</div>
       <div class="proj-title">Cardiac influences on somatosensory and visual perception</div>
-      <p class="proj-desc">Conscious detection across the cardiac cycle and threat-related distance perception in VR.</p>
-      <div class="proj-meta">2019, 2024</div>
+      <p class="proj-desc">Conscious detection and evoked potentials across the cardiac cycle, and threat-related distance perception in VR.</p>
     </div>
   </a>
 
   <a class="proj-card minor" href="/projects/body-ownership/">
     <div class="proj-thumb"><img src="/assets/projects/thumb-body.webp" alt="Rubber hand illusion setup"></div>
     <div class="proj-body">
-      <div class="proj-num">Project 5 · 2 papers</div>
-      <div class="proj-title">Touch and proprioception in body ownership</div>
+      <div class="proj-title">Proprioception and touch in body ownership</div>
       <p class="proj-desc">The rubber hand illusion under varied visuo-proprioceptive distance, proprioceptive precision and tactile stimulation.</p>
-      <div class="proj-meta">2019, 2020</div>
     </div>
   </a>
 

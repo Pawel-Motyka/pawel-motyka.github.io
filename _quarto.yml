@@ -28,18 +28,18 @@ website:
       - href: projects.qmd
         text: Projects
       - href: projects/altered-states/index.qmd
-        text: Altered states
+        text: "Mapping altered states <br>of consciousness"
       - href: projects/vr-hallucinations/index.qmd
-        text: VR hallucinations
+        text: "Simulated <br>hallucinations in VR"
       - href: projects/sensorimotor/index.qmd
-        text: Sensorimotor
+        text: "Sensorimotor influences <br>on visual awareness"
       - href: projects/cardiac/index.qmd
-        text: Cardiac
+        text: "Cardiac influences on <br>somatosensory and <br>visual perception"
       - href: projects/body-ownership/index.qmd
-        text: Body ownership
+        text: "Proprioception and touch <br>in body ownership"
+    right:
       - href: code.qmd
         text: Code & data
-    right:
       - icon: github
         href: https://github.com/Pawel-Motyka
         aria-label: GitHub

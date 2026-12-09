@@ -6,7 +6,7 @@ page-layout: full
 
 ```{=html}
 <div class="pm-wide">
-<div class="crumbs"><a href="/projects.html">Projects</a> / Project 2</div>
+<div class="crumbs"><a href="/projects.html">Projects</a></div>
 <h1 class="pm-h1">Inducing altered states with simulated hallucinations in VR</h1>
 <p class="paper-title" style="font-size:1.12rem">Subjective and physiological effects of parametrically varied simulated hallucinations in virtual reality</p>
 <p class="byline"><strong>Paweł Motyka</strong>, Michał Gacka, Barbara Solak, Colin Ayres, Grzegorz Pochwatko, Keisuke Suzuki</p>
@@ -36,5 +36,47 @@ page-layout: full
   <img class="plot" src="/assets/projects/hall-radar.webp" alt="Radar plots of altered-state questionnaire ratings">
   <figcaption class="fig-cap">Mean ratings of altered-state questionnaire items across experimental conditions and studies.</figcaption>
 </figure>
+
+<div class="label">Hallucination types and experience reports</div>
+<p class="sub-h">Study 1 · Deep-Dream hallucinations generated at low, middle and high network layers</p>
+<div class="media-grid c3 clips">
+  <figure class="fig clip">
+    <video autoplay muted loop playsinline preload="metadata" poster="/assets/projects/hall-dd-low-poster.jpg"><source src="/assets/projects/hall-dd-low.mp4" type="video/mp4"></video>
+    <figcaption class="clip-label">Low layer</figcaption>
+    <ul class="quotes"><li>“It really resembled visual sensations you get under MDMA.”</li><li>“It seemed like everything was a bit blurry. Kind of like something by Salvador Dali. I really liked that.”</li><li>“I felt like everything was going very slowly this time. But that slowness felt pleasant.”</li></ul>
+  </figure>
+  <figure class="fig clip">
+    <video autoplay muted loop playsinline preload="metadata" poster="/assets/projects/hall-dd-mid-poster.jpg"><source src="/assets/projects/hall-dd-mid.mp4" type="video/mp4"></video>
+    <figcaption class="clip-label">Middle layer</figcaption>
+    <ul class="quotes"><li>“Here I had the impression that I was in some kind of underwater world, an underwater city. I felt that I didn’t belong there, that I was a stranger.”</li><li>“This one was stressful. I constantly wanted to sort of get away from it. I’m not even sure why.”</li><li>“My brain didn’t quite know what was going on. This was so crazy that I stopped thinking about anything at all.”</li></ul>
+  </figure>
+  <figure class="fig clip">
+    <video autoplay muted loop playsinline preload="metadata" poster="/assets/projects/hall-dd-high-poster.jpg"><source src="/assets/projects/hall-dd-high.mp4" type="video/mp4"></video>
+    <figcaption class="clip-label">High layer</figcaption>
+    <ul class="quotes"><li>“This reminded me of what my cousin might see when she’s on drugs.”</li><li>“I had this sense of borrowing someone else’s experience, rather than it being truly my own.”</li><li>“This was a very calming experience. I had this feeling of blurring and fading contours, as if the whole space wasn’t made up of individual parts but rather existed in symbiosis, connected together. And because of that, it created an atmosphere of magic, something mystical.”</li></ul>
+  </figure>
+</div>
+<figure class="fig" style="max-width:900px">
+  <img class="plot" src="/assets/projects/hall-topics-s1.webp" alt="UMAP topic map of verbal descriptions, Study 1">
+  <figcaption class="fig-cap">Topic representations of verbal descriptions (UMAP, Study 1), with semantic clusters and markers for the three layers.</figcaption>
+</figure>
+
+<p class="sub-h">Study 2 · Deep Dream (high layer) vs Style Transfer</p>
+<div class="media-grid study2">
+  <figure class="fig clip">
+    <video autoplay muted loop playsinline preload="metadata" poster="/assets/projects/hall-st1-poster.jpg"><source src="/assets/projects/hall-st1.mp4" type="video/mp4"></video>
+    <figcaption class="clip-label">Style Transfer 1</figcaption>
+    
+  </figure>
+  <figure class="fig clip">
+    <video autoplay muted loop playsinline preload="metadata" poster="/assets/projects/hall-st2-poster.jpg"><source src="/assets/projects/hall-st2.mp4" type="video/mp4"></video>
+    <figcaption class="clip-label">Style Transfer 2</figcaption>
+    
+  </figure>
+  <figure class="fig">
+    <img class="plot" src="/assets/projects/hall-topics-s2.webp" alt="UMAP topic map of verbal descriptions, Study 2">
+    <figcaption class="fig-cap">Topic representations of verbal descriptions (UMAP, Study 2): high-layer Deep Dream (●) vs Style Transfer (◆).</figcaption>
+  </figure>
+</div>
 </div>
 ```

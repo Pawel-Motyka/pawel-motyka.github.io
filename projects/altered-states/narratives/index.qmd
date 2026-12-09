@@ -9,7 +9,7 @@ aliases:
 
 ```{=html}
 <div class="pm-wide">
-<div class="crumbs"><a href="/projects.html">Projects</a> / <a href="/projects/altered-states/">Mapping the space of altered states</a> / Hallucination narratives</div>
+<div class="crumbs"><a href="/projects.html">Projects</a> / <a href="/projects/altered-states/">Mapping altered states of consciousness</a> / Hallucination narratives</div>
 <h1 class="pm-h1">Mapping hallucination narratives across drug-related, psychiatric, and neurological conditions</h1>
 <p class="byline">Colin Ayres, <strong>Paweł Motyka</strong></p>
 <div class="row-links">

@@ -6,11 +6,11 @@ page-layout: full
 
 ```{=html}
 <div class="pm-wide">
-<div class="crumbs"><a href="/projects.html">Projects</a> / Project 3</div>
+<div class="crumbs"><a href="/projects.html">Projects</a></div>
 <h1 class="pm-h1">Sensorimotor influences on visual awareness</h1>
 
 <section class="paper">
-  <h2 class="paper-title">Investigating the role of sensorimotor spatial dependencies in shaping conscious access to virtual 3D objects</h2>
+  <h2 class="paper-title"><a href="https://doi.org/10.1016/j.concog.2025.103934">Investigating the role of sensorimotor spatial dependencies in shaping conscious access to virtual 3D objects</a></h2>
   <div class="paper-meta"><strong>Motyka, P.</strong>, Schwartzman, D. J., Seth, A. K., &amp; Suzuki, K.</div>
   <div class="paper-venue">Consciousness and Cognition, 2025</div>
   <div class="row-links">
@@ -31,7 +31,7 @@ page-layout: full
 </section>
 
 <section class="paper">
-  <h2 class="paper-title">Perceptual awareness of optic flows paced optimally and non-optimally to walking speed</h2>
+  <h2 class="paper-title"><a href="https://doi.org/10.1177/03010066211034368">Perceptual awareness of optic flows paced optimally and non-optimally to walking speed</a></h2>
   <div class="paper-meta"><strong>Motyka, P.</strong>, Kozłowska, Z., &amp; Litwin, P.</div>
   <div class="paper-venue">Perception, 2021</div>
   <div class="row-links">
@@ -51,7 +51,7 @@ page-layout: full
 </section>
 
 <section class="paper">
-  <h2 class="paper-title">Forward optic flow is prioritised in visual awareness independently of walking direction</h2>
+  <h2 class="paper-title"><a href="https://doi.org/10.1371/journal.pone.0250905">Forward optic flow is prioritised in visual awareness independently of walking direction</a></h2>
   <div class="paper-meta"><strong>Motyka, P.</strong>, Akbal, M., &amp; Litwin, P.</div>
   <div class="paper-venue">PLoS ONE, 2021</div>
   <div class="row-links">

@@ -6,29 +6,29 @@ page-layout: full
 
 ```{=html}
 <div class="pm-wide">
-<div class="crumbs"><a href="/projects.html">Projects</a> / Project 1</div>
+<div class="crumbs"><a href="/projects.html">Projects</a></div>
 <h1 class="pm-h1">Mapping the space of altered states of consciousness</h1>
 <p class="pm-lead">Two studies reconstruct the space of altered states: one from dissimilarity ratings between experiences induced by different psychoactive substances, the other from first-person hallucination narratives analysed with natural language processing.</p>
 
 <div class="study-grid">
-  <a class="study-card" href="/projects/altered-states/mds/">
-    <div class="proj-thumb"><img src="/assets/projects/mds-map2d-legend.webp" alt="Two-dimensional MDS map of altered states"></div>
+  <div class="study-card">
+    <div class="proj-thumb"><img src="/assets/projects/mds-map2d-labels.webp" alt="Two-dimensional MDS map of altered states"></div>
     <div class="proj-body">
       <div class="proj-num">Dissimilarity ratings · MDS · n = 739</div>
-      <div class="proj-title">Mapping the space of altered states of consciousness</div>
-      <div class="proj-desc"><strong>Motyka, P.</strong>, Orłowski, P., &amp; Gacka, M. · working manuscript</div>
-      <div class="study-open">Open study →</div>
+      <a class="proj-title stretched" href="/projects/altered-states/mds/">Mapping the space of altered states of consciousness</a>
+      <div class="proj-desc"><strong>Motyka, P.</strong>, Orłowski, P., &amp; Gacka, M.</div>
+      <div class="study-links"><span class="study-open">Open study →</span><span class="ms-muted">Working manuscript · soon</span></div>
     </div>
-  </a>
-  <a class="study-card" href="/projects/altered-states/narratives/">
+  </div>
+  <div class="study-card">
     <div class="proj-thumb"><img src="/assets/projects/narr-3d.webp" alt="Three-dimensional map of hallucination narratives"></div>
     <div class="proj-body">
       <div class="proj-num">First-person narratives · NLP · 4,927 reports</div>
-      <div class="proj-title">Mapping hallucination narratives across drug-related, psychiatric, and neurological conditions</div>
-      <div class="proj-desc">Ayres, C., &amp; <strong>Motyka, P.</strong> · working manuscript</div>
-      <div class="study-open">Open interactive 3D map →</div>
+      <a class="proj-title stretched" href="/projects/altered-states/narratives/">Mapping hallucination narratives across drug-related, psychiatric, and neurological conditions</a>
+      <div class="proj-desc">Ayres, C., &amp; <strong>Motyka, P.</strong></div>
+      <div class="study-links"><span class="study-open">Open interactive 3D map →</span><a class="badge-link above" href="/assets/projects/ayres-motyka-hallucination-narratives-manuscript.pdf" download>Working manuscript (PDF)</a></div>
     </div>
-  </a>
+  </div>
 </div>
 </div>
 ```
