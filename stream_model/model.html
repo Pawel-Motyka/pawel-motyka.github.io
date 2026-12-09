@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Stream of Consciousness — State-Space Trajectory Model</title>
+<style>
+:root{
+  --ink:#16181a; --ink2:#44484d; --ink3:#7b8187;
+  --rule:#d9dcdf; --bg:#ffffff; --panel:#fafbfc; --panel2:#f2f4f6;
+  --blue:#2b6e8f; --gold:#c7941e; --purple:#7e4a9e; --teal:#2e7d74;
+  --green:#5a9b74; --red:#a8443c;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:13px;
+     -webkit-font-smoothing:antialiased;overflow:hidden}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+
+#app{display:grid;grid-template-rows:auto 1fr;height:100%}
+
+/* ---------- top bar ---------- */
+header{display:flex;align-items:center;gap:14px;padding:9px 16px;border-bottom:1px solid var(--rule);
+       background:var(--panel);flex-wrap:nowrap;overflow:hidden}
+h1{font-family:var(--serif);font-size:15.5px;font-weight:600;margin:0;letter-spacing:.1px;white-space:nowrap;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+h1 em{font-style:italic;color:var(--ink2);font-weight:400}
+.spacer{flex:1}
+.seg{display:flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:#fff}
+.seg button{border:0;background:#fff;padding:5px 11px;cursor:pointer;color:var(--ink2);border-right:1px solid var(--rule)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--ink);color:#fff}
+.seg button:hover:not(.on){background:var(--panel2)}
+select.sel{width:100%;border:1px solid var(--rule);border-radius:6px;padding:5px 8px;background:#fff;margin-top:5px}
+select.scen{border:1px solid var(--rule);border-radius:6px;padding:5px 8px;background:#fff;max-width:330px}
+.pill{font-size:11px;color:var(--ink3);border:1px solid var(--rule);border-radius:20px;padding:3px 10px;background:#fff;white-space:nowrap}
+
+/* ---------- main grid ---------- */
+#main{display:grid;grid-template-columns:244px 1fr 272px;min-height:0}
+aside{border-right:1px solid var(--rule);background:var(--panel);overflow-y:auto;padding:4px 0 40px}
+aside.right{border-right:0;border-left:1px solid var(--rule)}
+#stage{position:relative;min-width:0;display:grid;grid-template-rows:1fr auto}
+#views{display:grid;grid-template-rows:1fr;min-height:0;position:relative;overflow:hidden}
+#views.both{grid-template-columns:1fr 1fr;gap:16px}
+.viewbox{position:relative;min-width:0;min-height:0;overflow:hidden;border-right:1px solid var(--rule)}
+.viewbox:last-child{border-right:0}
+.viewbox canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+#box3d{display:grid;grid-template-rows:1fr auto}
+.v3d{position:relative;min-height:0}
+.insetrow{height:194px;border-top:1px solid var(--rule);background:#fcfcfd;position:relative}
+.insetcap{position:absolute;top:6px;left:12px;max-width:120px;font-family:var(--serif);font-size:12px;line-height:1.3;color:var(--ink2);pointer-events:none;z-index:2}
+.insetnote{position:absolute;bottom:6px;left:12px;right:12px;font-size:9.5px;color:#9aa1a8;line-height:1.42;pointer-events:none;z-index:2}
+#inset{cursor:crosshair}
+.vlabel{position:absolute;top:9px;left:12px;font-family:var(--serif);font-size:14px;color:var(--ink);
+        letter-spacing:.3px;pointer-events:none}
+.vhint{position:absolute;bottom:7px;left:12px;font-size:10px;color:#9aa1a8}
+.vhint.r{position:absolute;top:9px;right:12px;left:auto;bottom:auto;font-size:10.5px;color:#aab0b6;pointer-events:none}
+
+/* ---------- transport ---------- */
+#transport{display:flex;align-items:center;gap:12px;padding:8px 14px;border-top:1px solid var(--rule);background:var(--panel)}
+#transport .tbtn{border:1px solid var(--rule);background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer;min-width:34px}
+#transport .tbtn:hover{background:var(--panel2)}
+#transport .tbtn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+#scrub{flex:1;accent-color:var(--ink)}
+.tnum{font-family:var(--mono);font-size:11px;color:var(--ink2);white-space:nowrap}
+
+/* ---------- panel sections ---------- */
+.sec{border-bottom:1px solid var(--rule)}
+.sec>h3{margin:0;padding:9px 14px;font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.09em;
+        text-transform:uppercase;color:var(--ink3);cursor:pointer;display:flex;align-items:center;gap:7px;user-select:none}
+.sec>h3::before{content:"▾";font-size:9px;color:#b7bdc3;transition:transform .15s}
+.sec.closed>h3::before{transform:rotate(-90deg)}
+.sec.closed .secbody{display:none}
+.secbody{padding:2px 14px 13px}
+
+.row{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:baseline;margin:9px 0 3px}
+.row label{color:var(--ink2);font-size:11.5px}
+.row .v{font-family:var(--mono);font-size:10.5px;color:var(--ink3)}
+input[type=range]{width:100%;accent-color:var(--ink);height:16px;margin:0}
+.note{font-size:10.5px;line-height:1.5;color:var(--ink3);margin:7px 0 0}
+.chk{display:flex;align-items:center;gap:7px;margin:7px 0;color:var(--ink2);font-size:11.5px;cursor:pointer}
+.chk input{accent-color:var(--ink);margin:0}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.btnrow button{flex:1;border:1px solid var(--rule);background:#fff;border-radius:6px;padding:5px 8px;cursor:pointer;
+               font-size:11px;color:var(--ink2);min-width:72px}
+.btnrow.tight button{padding:3px 2px;font-size:10.5px;min-width:0}
+.chip{display:inline-block;font-size:9.5px;padding:1px 6px;border-radius:9px;background:#e7f1ea;color:#3f7a5b;margin-left:6px}
+.chip.warn{background:#f3eae6;color:#9a5a4a}
+h1 .by{font-style:normal;font-weight:400;font-size:10.5px;color:var(--ink2);letter-spacing:.2px;white-space:nowrap}
+.btnrow button:hover{background:var(--panel2);color:var(--ink)}
+
+/* ---------- readouts ---------- */
+.ro{padding:11px 14px;border-bottom:1px solid var(--rule)}
+.ro .hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ro .nm{font-family:var(--serif);font-size:13.5px}
+.ro .val{font-family:var(--mono);font-size:14px;font-weight:600}
+.ro .sub{font-size:10px;color:var(--ink3);margin-top:2px;line-height:1.45}
+.ro .frm{font-family:var(--mono);font-size:9.5px;color:#9aa1a8;margin-top:4px;line-height:1.4}
+.bar{height:5px;border-radius:3px;background:#e8eaed;margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;transition:width .18s ease}
+.delta{font-family:var(--mono);font-size:9.5px;padding:1px 4px;border-radius:3px;background:var(--panel2);color:var(--ink3)}
+
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;padding:9px 14px;font-size:10.5px;color:var(--ink2);
+        border-bottom:1px solid var(--rule)}
+.legend i{display:inline-block;width:13px;height:2.5px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.legend .dot{width:7px;height:7px;border-radius:50%}
+.swatch{display:flex;align-items:center;gap:0}
+.ro .bridgetag{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:9.5px;color:var(--ink2)}
+.ro .bridgetag i{display:block;width:18px;height:0;border-top:1.6px dashed #5f7d6f}
+.ro .bridgetag{opacity:.42}
+.ro .bridgetag.on{opacity:1;color:#5f7d6f}
+
+#sigwrap{padding:9px 14px 13px}
+#sig{width:100%;height:92px;display:block}
+.siglab{display:flex;gap:9px;flex-wrap:wrap;font-size:9.5px;color:var(--ink3);margin-top:5px}
+.siglab span i{display:inline-block;width:9px;height:2.5px;margin-right:4px;vertical-align:middle}
+
+.tag{display:inline-block;font-family:var(--mono);font-size:9.5px;color:var(--ink3);background:var(--panel2);
+     border-radius:3px;padding:1px 5px;margin-right:4px}
+
+/* narration */
+#story{padding:10px 14px;font-size:11.5px;line-height:1.55;color:var(--ink2);border-bottom:1px solid var(--rule);
+       background:#fcfcfd}
+#story b{color:var(--ink);font-weight:600}
+#story .t{font-family:var(--serif);font-size:13px;color:var(--ink);display:block;margin-bottom:4px}
+
+#help{position:fixed;inset:0;background:rgba(22,24,26,.38);display:none;z-index:50;align-items:center;justify-content:center;padding:22px}
+#help.on{display:flex}
+#helpbox{background:#fff;max-width:760px;max-height:86vh;overflow-y:auto;border-radius:10px;padding:24px 28px 28px;
+  box-shadow:0 18px 50px rgba(0,0,0,.22)}
+#helpbox h2{font-family:var(--serif);font-size:18px;margin:0 0 4px}
+#helpbox h4{font-family:var(--sans);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:20px 0 8px}
+#helpbox p{font-size:12.5px;line-height:1.62;color:var(--ink2);margin:0 0 9px}
+#helpbox ol{margin:0;padding-left:20px} #helpbox li{font-size:12.5px;line-height:1.62;color:var(--ink2);margin-bottom:7px}
+#helpbox b{color:var(--ink)} #helpbox code{font-family:var(--mono);font-size:11px;background:var(--panel2);padding:1px 4px;border-radius:3px}
+#helpclose{float:right;border:1px solid var(--rule);background:#fff;border-radius:6px;padding:4px 11px;cursor:pointer}
+.helpbtn{border:1px solid var(--rule);background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer;color:var(--ink2)}
+.helpbtn:hover{background:var(--panel2)}
+.kbd{font-family:var(--mono);font-size:9.5px;border:1px solid var(--rule);border-bottom-width:2px;border-radius:4px;
+     padding:0 4px;background:#fff;color:var(--ink3)}
+
+@media (max-width:1180px){
+  #main{grid-template-columns:214px 1fr 236px}
+  .insetrow{height:166px}
+}
+@media (max-width:900px){
+  #main{grid-template-columns:1fr;grid-template-rows:1fr auto;overflow-y:auto}
+  aside{border-right:0;border-top:1px solid var(--rule);max-height:none}
+  #stage{min-height:62vh}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <h1>The Stream of Consciousness <em>— state-space trajectory model</em> <span class="by">· dr Paweł Motyka · © 2026</span></h1>
+  <select class="scen" id="scenario"></select>
+  <div class="seg" id="viewseg">
+    <button data-v="both" class="on">Both</button><button data-v="3d">3D</button><button data-v="2d">Cross-section</button>
+  </div>
+  <div class="spacer"></div>
+  <div class="pill" id="vantagePill">vantage: baseline</div>
+  <button class="helpbtn" id="b_help">How to read this</button>
+</header>
+
+<div id="main">
+
+<!-- ================= LEFT: controls ================= -->
+<aside class="left">
+
+  <div class="sec closed" id="sec-cam">
+    <h3>Camera</h3>
+    <div class="secbody">
+      <div class="btnrow tight"><button id="b_front">Front</button><button id="b_iso">Isometric</button><button id="b_top">Top</button></div>
+      <div class="row"><label>Elevation</label><span class="v" id="v_elev"></span></div>
+      <input type="range" id="p_elev" min="-6" max="78" step="1">
+      <div class="row"><label>Azimuth</label><span class="v" id="v_azim"></span></div>
+      <input type="range" id="p_azim" min="-180" max="180" step="1">
+      <div class="row"><label>Zoom</label><span class="v" id="v_zoom"></span></div>
+      <input type="range" id="p_zoom" min="0.55" max="2.1" step="0.01">
+    </div>
+  </div>
+
+  <div class="sec" id="sec-geom">
+    <h3>Model geometry</h3>
+    <div class="secbody">
+      <div class="row"><label>Recency gradient λ</label><span class="v" id="v_lambda"></span></div>
+      <input type="range" id="p_lambda" min="6" max="34" step="0.5">
+      <div class="row"><label>Similarity gradient</label><span class="v" id="v_warp"></span></div>
+      <input type="range" id="p_warp" min="0" max="1" step="0.02">
+      <div class="row"><label>Model height</label><span class="v" id="v_dome"></span></div>
+      <input type="range" id="p_dome" min="0.4" max="1.25" step="0.01">
+      <p class="note">How fast presence falls with time, how fast it falls with dissimilarity, and the height of the whole construction.</p>
+    </div>
+  </div>
+
+  <div class="sec" id="sec-traj">
+    <h3>Trajectory parameters</h3>
+    <div class="secbody">
+      <div class="row"><label>Baseline variability</label><span class="v" id="v_tvar"></span></div>
+      <input type="range" id="p_tvar" min="0.03" max="0.26" step="0.005">
+      <div class="row"><label>Pull toward the core</label><span class="v" id="v_tpull"></span></div>
+      <input type="range" id="p_tpull" min="0.04" max="0.45" step="0.01">
+      <div class="row"><label>Distance of the altered region</label><span class="v" id="v_tdist"></span></div>
+      <input type="range" id="p_tdist" min="0.15" max="1.6" step="0.05">
+      <div class="row"><label>Length of the episode</label><span class="v" id="v_tdwell"></span></div>
+      <input type="range" id="p_tdwell" min="2" max="34" step="1">
+      <div class="row"><label>Length of the transition</label><span class="v" id="v_tlen"></span></div>
+      <input type="range" id="p_tlen" min="1" max="20" step="1">
+      <div class="row"><label>Random seed</label><span class="v" id="v_tseed"></span></div>
+      <input type="range" id="p_tseed" min="1" max="200" step="1">
+      <div class="btnrow"><button id="b_tdef">Back to the case's own values</button></div>
+      <p class="note">The sliders open at the values each case was written with, so it plays as specified until you move one.</p>
+    </div>
+  </div>
+
+  <div class="sec" id="sec-kernel">
+    <h3>DTI-horizon kernel</h3>
+    <div class="secbody">
+      <div class="row"><label>Width at now</label><span class="v" id="v_wtop"></span></div>
+      <input type="range" id="p_wtop" min="0.08" max="0.95" step="0.01">
+      <div class="row"><label>Width at depth</label><span class="v" id="v_wbot"></span></div>
+      <input type="range" id="p_wbot" min="0" max="0.5" step="0.005">
+      <div class="row"><label>Curvature</label><span class="v" id="v_cpow"></span></div>
+      <input type="range" id="p_cpow" min="0.6" max="4" step="0.05">
+      <label class="chk"><input type="checkbox" id="p_dynamic"><span>Widen over dense clusters</span></label>
+      <p class="note">Accessible iff dissimilarity ≤ the width at that depth. The same kernel is used by every case.</p>
+    </div>
+  </div>
+
+  <div class="sec" id="sec-show">
+    <h3>Display</h3>
+    <div class="secbody">
+      <label class="chk"><input type="checkbox" id="s_cone" checked><span>DTI-horizon</span></label>
+      <label class="chk"><input type="checkbox" id="s_layers" checked><span>Layer surfaces</span></label>
+      <label class="chk"><input type="checkbox" id="s_floor" checked><span>State-space basis</span></label>
+      <label class="chk"><input type="checkbox" id="s_tess" checked><span>Density of ordinary states</span></label>
+      <label class="chk"><input type="checkbox" id="s_shadow" checked><span>Trajectory shadow</span></label>
+      <label class="chk"><input type="checkbox" id="s_inacc" checked><span>Inaccessible segments</span></label>
+      <label class="chk"><input type="checkbox" id="s_bridge" checked><span>Subjective bridges</span></label>
+      <label class="chk"><input type="checkbox" id="s_tags" checked><span>Episode labels</span></label>
+      <label class="chk"><input type="checkbox" id="s_iso"><span>Iso-dissimilarity guides</span></label>
+      <label class="chk"><input type="checkbox" id="s_dist" checked><span>Distribution panel</span></label>
+      <label class="chk"><input type="checkbox" id="s_recenter" checked><span>Re-centre on <i>now</i></span></label>
+    </div>
+  </div>
+
+  <div class="sec closed" id="sec-tech">
+    <h3>Technical</h3>
+    <div class="secbody">
+      <div class="row"><label>Layer rendering</label></div>
+      <select class="sel" id="p_lstyle">
+        <option value="shells">Translucent shells</option>
+        <option value="rings">Wireframe rings</option>
+      </select>
+      <div class="row"><label>Radial placement</label></div>
+      <select class="sel" id="p_proj">
+        <option value="radial">Radial — drawn radius is the dissimilarity</option>
+        <option value="area">Equal area across the layer surface</option>
+        <option value="arc">Equal arc length along the profile</option>
+      </select>
+      <div class="row"><label>Radial magnification</label><span class="v" id="v_sdisc"></span></div>
+      <input type="range" id="p_sdisc" min="1" max="3" step="0.05">
+      <div class="row"><label>Density bandwidth</label><span class="v" id="v_bw"></span></div>
+      <input type="range" id="p_bw" min="0.02" max="0.3" step="0.005">
+      <div class="row"><label>Distinctiveness scale σ</label><span class="v" id="v_sigma"></span></div>
+      <input type="range" id="p_sigma" min="0.1" max="1.2" step="0.01">
+      <label class="chk"><input type="checkbox" id="p_simw" checked><span>Two-dimensional weighting in the readouts</span></label>
+      <p class="note">Rendering and measurement settings. Placement and magnification are depiction only and move no readout. σ sets how far apart two states must be to count as distinct configurations.</p>
+    </div>
+  </div>
+
+</aside>
+
+<!-- ================= CENTRE: views ================= -->
+<div id="stage">
+  <div id="views" class="both">
+    <div class="viewbox" id="box3d">
+      <div class="v3d">
+        <canvas id="c3d"></canvas>
+        <div class="vlabel">3D model</div>
+        <div class="vhint">drag to orbit · scroll to zoom</div>
+      </div>
+      <div class="insetrow">
+        <canvas id="inset"></canvas>
+        <div class="insetcap">state space,<br>re-centred on <i>now</i></div>
+        <div class="insetnote" id="insetnote"></div>
+      </div>
+    </div>
+    <div class="viewbox" id="box2d">
+      <canvas id="c2d"></canvas>
+      <div class="vlabel" id="lab2d">2D model</div>
+      <div class="vhint r" id="hint2d">radial cross-section: |x| = dissimilarity to <i>now</i></div>
+    </div>
+  </div>
+  <div id="transport">
+    <button class="tbtn" id="b_first" title="to the earliest vantage">⏮</button>
+    <button class="tbtn" id="b_prev" title="step back">◀</button>
+    <button class="tbtn primary" id="b_play" title="advance the stream">▶</button>
+    <button class="tbtn" id="b_next" title="step forward">▶❚</button>
+    <button class="tbtn" id="b_last" title="to the latest vantage">⏭</button>
+    <span class="tnum" id="t_pos"></span>
+    <input type="range" id="scrub" min="0" max="100" step="1">
+    <span class="tnum" id="t_speed"></span>
+    <input type="range" id="p_speed" min="0.25" max="8" step="0.25" style="width:84px">
+  </div>
+</div>
+
+<!-- ================= RIGHT: readouts ================= -->
+<aside class="right">
+  <div id="story"></div>
+
+
+  <div id="ro_wrap"></div>
+
+  <div class="sec" id="sec-sig">
+    <h3>Signature over the stream</h3>
+    <div id="sigwrap">
+      <canvas id="sig"></canvas>
+      <div class="siglab">
+        <span><i style="background:#b97d77"></i>presence</span>
+        <span><i style="background:#c7a660"></i>heterogeneity</span>
+        <span><i style="background:#658fa7"></i>duration</span>
+        <span><i style="background:#7f978c"></i>distance</span>
+      </div>
+      <p class="note">Recorded as the vantage advances, each series scaled to its own range over the run so that all four stay legible together. What matters is the shape of each curve and where the four turn against one another, not their absolute heights.</p>
+    </div>
+  </div>
+
+  
+  </div>
+</aside>
+
+</div><!-- /main -->
+
+<div id="help"><div id="helpbox">
+  <button id="helpclose">Close</button>
+  <h2>How to read this</h2>
+  <p>Conscious experience is modelled as a trajectory through an experiential state-space, and the figure shows that trajectory <i>as it appears from the present state</i>. Six transformations turn the flat objective sequence into this perspectivally organised structure.</p>
+  <h4>The geometry</h4>
+  <ol>
+    <li><b>Experiential state-space.</b> A Poincaré-disc manifold whose centre is the subject's baseline. Radial distance encodes magnitude of alteration, angular distance qualitative distinctiveness. The tessellation crowds toward the rim because hyperbolic area grows exponentially with radius — the space expands with distance from baseline.</li>
+    <li><b>Sequence of states.</b> Consecutive experiences form a vertical stack of layers. The topmost marks the immediate <i>now</i>. Each layer is an interval of equal <i>subjective</i> length, not clock time, so intervals without conscious experience generate no layers — the stream simply pauses (dashed arcs).</li>
+    <li><b>Vertical compression.</b> Past layers compress downward as phenomenal presence declines: <code>h(a) = H·exp(−a/λ)</code>. Below the collapse horizon, lived continuity fades into schematic memory.</li>
+    <li><b>Point-of-projection.</b> Every depiction re-centres on the current state. A Möbius transformation of the disc carries <i>now</i> to the origin and the whole space, baseline included, shifts accordingly. Turn re-centring off to see the objective stream in baseline coordinates.</li>
+    <li><b>Similarity gradient within a layer.</b> States similar to the present stay high on the layer, dissimilar ones fall away toward its rim and so count for less: <code>s(ρ) = 1 − depth·ρ<sup>2</sup></code>, drawn as the layer's height, the paraboloid of the figure. Together with (3) this is the two-dimensional weighting the model asks for: each past state weighted by how recent it is <i>and</i> how similar to the present, <code>w = u·s</code>. Where a state is placed <i>across</i> the layer is a separate choice — see Radial placement in the controls, where the equal-area reading makes a fixed dissimilarity flare outward toward <i>now</i> instead of running straight up.</li>
+    <li><b>DTI-horizon.</b> A cone-shaped kernel over temporal distance and dissimilarity decides what is accessible for integration rather than merely traversed. Wide base near <i>now</i>, narrowing with temporal depth: recent states stay accessible even if dissimilar, similar states stay accessible even if remote. The fringe band renders boundary states as graded Jamesian fringes.</li>
+  </ol>
+  <h4>What is read off the accessible trajectory</h4>
+  <p><b>Subjective duration</b> — the total length of the accessible trajectory. Segments beyond the horizon contribute nothing, so an objectively longer trajectory can feel shorter.<br>
+  <b>Temporal distance</b> — nothing outside the DTI horizon enters any of these four readouts, this one included: there is no distance to a moment that is not there. The target is the oldest moment still inside the horizon, and the route runs only through accessible states, either walking the stream at the cost of its duration or stepping straight across a resemblance at the cost of the dissimilarity plus whatever span the resemblance cannot cancel. What is reported is that route per layer of elapsed time, against what one ordinary accessible step costs, so 1 means the past is as far as its own steps imply and below 1 means resemblance has pulled it closer. How much past is available at all is not this number’s job — that is self-presence, and the two are read together. A <span style="color:#5f7d6f">subjective bridge</span> is drawn when the distant moment resembles <i>now</i> while the accessible stream between them resembles neither.<br>
+  <b>Self-presence</b> — the distributional mass: how much accessible past experience there is, regardless of its shape.<br>
+  <b>Self-heterogeneity</b> — the distributional shape: how distinct the accessible configurations are from one another.</p>
+  <h4>Driving it</h4>
+  <p>Pick a scenario, then press <span class="kbd">▶</span> or <span class="kbd">space</span> to advance the vantage and watch the whole construction re-centre. Drag the 3D view to orbit and scroll to zoom. Click inside the state-space disc under the 3D view to append a state of your own and drive the stream by hand.</p>
+</div></div>
+</div><!-- /app -->
+<script>
+"use strict";
+/* ===========================================================================
+   STREAM OF CONSCIOUSNESS — state-space trajectory model
+   Geometry follows the OPUS long description, Figs. 1–3:
+     (1) state-space  : Poincaré-disc manifold, baseline at the centre
+     (2) sequence     : layers stacked along the vertical (subjectively equal episodes)
+     (3) recency      : h(a) = H·exp(−a/λ)         vertical compression
+     (4) projection   : Möbius re-centring on "now" point-of-projection
+     (5) similarity   : y = h·(1 − (ρ/R)^2)        horizontal compression (dome warp)
+     (6) DTI-horizon  : ρ ≤ w(u) = wBot + (wTop−wBot)·u^p,  u = h/H
+   =========================================================================== */
+
+/* ---------- complex / hyperbolic -------------------------------------- */
+const C  = (x,y)=>({x,y});
+const cadd=(a,b)=>C(a.x+b.x,a.y+b.y);
+const cneg=(a)=>C(-a.x,-a.y);
+const cmul=(a,b)=>C(a.x*b.x-a.y*b.y, a.x*b.y+a.y*b.x);
+const cconj=(a)=>C(a.x,-a.y);
+const cabs=(a)=>Math.hypot(a.x,a.y);
+const cdiv=(a,b)=>{const d=b.x*b.x+b.y*b.y||1e-12;return C((a.x*b.x+a.y*b.y)/d,(a.y*b.x-a.x*b.y)/d);};
+const cscale=(a,s)=>C(a.x*s,a.y*s);
+const cpolar=(r,t)=>C(r*Math.cos(t), r*Math.sin(t));
+const clampDisc=(z,m=0.9995)=>{const r=cabs(z);return r>m?cscale(z,m/r):z;};
+
+/* gyro-addition  a ⊕ b = (a+b)/(1+ā b) */
+const mobAdd=(a,b)=>clampDisc(cdiv(cadd(a,b), cadd(C(1,0), cmul(cconj(a),b))));
+/* re-centre z so that c becomes the origin */
+const recentre=(z,c)=>mobAdd(cneg(c),z);
+/* hyperbolic distance */
+function hdist(a,b){ const r=Math.min(cabs(recentre(b,a)),0.999999); return 2*Math.atanh(r); }
+/* geodesic interpolation */
+function geoLerp(a,b,t){
+  const v=recentre(b,a), r=Math.min(cabs(v),0.999999);
+  if(r<1e-9) return a;
+  const d=2*Math.atanh(r), nr=Math.tanh(t*d/2);
+  return mobAdd(a, cscale(v, nr/r));
+}
+/* step of hyperbolic length s in direction th */
+const hstep=(z,s,th)=>mobAdd(z, cpolar(Math.tanh(s/2), th));
+
+/* ---------- rng -------------------------------------------------------- */
+function rngFrom(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const gauss=(rnd)=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+
+/* ---------- qualitative regions of state-space (cf. Fig. 1 right) ------- */
+const REGION={
+  psychedelic:{th:0.05,  r:1.75, name:"psychedelic"},
+  dissociative:{th:-0.95,r:1.95, name:"dissociative"},
+  stimulant:{th:0.95,    r:1.10, name:"stimulant"},
+  sedative:{th:Math.PI*0.97,r:1.05,name:"sedative"},
+  dream:{th:-2.25,       r:1.45, name:"dream"},
+  contemplative:{th:1.75,r:1.15, name:"contemplative"},
+  trauma:{th:-1.75,      r:1.60, name:"traumatic"},
+  empathogen:{th:-0.45,  r:1.05, name:"empathogenic"}
+};
+const atRegion=(k,scale=1)=>cpolar(Math.tanh(REGION[k].r*scale/2), REGION[k].th);
+
+/* ---------- stream builder ---------------------------------------------
+   A cursor that walks on from wherever it is, so consecutive segments join
+   up instead of teleporting. `jump` is the deliberate exception: sleep
+   onset and waking are discontinuities, the trajectory really does hop.
+   ----------------------------------------------------------------------- */
+function Stream(z0){ this.z=z0||C(0,0); this.out=[]; this.n=0; }
+Stream.prototype._put=function(z,tag){
+  this.z=z; const s={type:"state",z}; if(tag) s.tag=tag; this.out.push(s); this.n++; return this;
+};
+Stream.prototype.walk=function(n,rnd,o){
+  o=o||{}; const sd=o.sd===undefined?0.1:o.sd, pull=o.pull===undefined?0.2:o.pull, c=o.centre||C(0,0);
+  for(let i=0;i<n;i++){
+    let z=hstep(this.z,Math.abs(gauss(rnd))*sd,rnd()*2*Math.PI);
+    z=geoLerp(z,c,pull); this._put(z,i===0?o.tag:null);
+  }
+  return this;
+};
+Stream.prototype.glide=function(to,n,rnd,o){
+  o=o||{}; const jit=o.jit===undefined?0.06:o.jit, from=this.z;
+  for(let i=1;i<=n;i++){
+    let z=geoLerp(from,to,i/n);
+    z=hstep(z,Math.abs(gauss(rnd))*jit,rnd()*2*Math.PI); this._put(z,i===1?o.tag:null);
+  }
+  return this;
+};
+Stream.prototype.jump=function(to,rnd,o){
+  o=o||{}; const jit=o.jit===undefined?0.12:o.jit;
+  return this._put(hstep(to,Math.abs(gauss(rnd))*jit,rnd()*2*Math.PI),o.tag);
+};
+Stream.prototype.dwell=function(to,n,rnd,o){
+  o=o||{}; const jit=o.jit===undefined?0.2:o.jit;
+  for(let i=0;i<n;i++){
+    let z=hstep(this.z,Math.abs(gauss(rnd))*jit*0.8,rnd()*2*Math.PI);
+    z=geoLerp(z,to,0.32); this._put(z,i===0?o.tag:null);
+  }
+  return this;
+};
+Stream.prototype.gap=function(n,label){ this.out.push({type:"gap",n,label}); return this; };
+const RING=(k,n,base)=>cpolar(Math.tanh(base/2), 2*Math.PI*k/n+0.4);
+
+/* A night is a handful of short dreams, each somewhere else on the disc, with
+   jumps between them — not one sustained stay in a single region. How far out
+   they land is what separates recall from amnesia. */
+function dreamNight(s,r,T,cyc){
+  const n=5, len=Math.max(2,Math.round(T.dwell/5)+1);
+  for(let d=0;d<n;d++){
+    const ang=(d*2.3999+cyc*0.83+1.2)%(2*Math.PI);
+    const rad=T.dist*(0.50+0.90*r());
+    const tgt=cpolar(Math.tanh(1.45*rad/2),ang);
+    s.jump(tgt,r,{jit:0.10,tag:d===0?"sleep onset — a jump":null});
+    s.dwell(tgt,len,r,{jit:0.20});
+  }
+}
+/* ---------- life generators ------------------------------------------
+   Every cycle of every generator is 46 states long, so two streams can be
+   laid side by side on one vantage without drifting apart.
+   ----------------------------------------------------------------------- */
+const CYC=46;
+function pad(s,r,T,used,mult){ s.walk(Math.max(2,CYC-used),r,{sd:T.var,pull:T.pull*(mult||1)}); }
+
+/* Fig. 1a — ordinary: variable, but every excursion stays inside the horizon,
+   and the same route is run twice a day with the desk in between. */
+function ordinaryLife(s,r,T,n){
+  const run=cpolar(Math.tanh(0.36/2),1.15), desk=cpolar(Math.tanh(0.42/2),Math.PI*0.70);
+  for(let c=0;c<n;c++){
+    s.walk(6,r,{sd:T.var,pull:T.pull,tag:c===0?"an ordinary day":null});
+    s.glide(run,2,r,{jit:0.05,tag:"morning run"});  s.dwell(run,3,r,{jit:0.06});
+    s.glide(desk,3,r,{jit:0.05,tag:"a day at the desk"}); s.dwell(desk,16,r,{jit:0.08});
+    s.glide(run,3,r,{jit:0.05,tag:"evening run"});  s.dwell(run,4,r,{jit:0.06});
+    pad(s,r,T,6+2+3+3+16+3+4);
+  }
+}
+/* Fig. 1b — a life that has never been there, then a first entry and return. */
+function alteredLife(s,r,T,n){
+  const tgt=atRegion("psychedelic",T.dist), L=Math.max(1,Math.round(T.tlen));
+  for(let c=0;c<n;c++){
+    s.walk(12,r,{sd:T.var,pull:T.pull*1.2,tag:c===0?"ordinary, never been there":null});
+    s.glide(tgt,L,r,{jit:0.07,tag:c===0?"the first entry":"entry "+(c+1)});
+    s.dwell(tgt,T.dwell,r,{jit:0.20});
+    s.glide(C(0,0),L,r,{jit:0.07,tag:"the return"});
+    pad(s,r,T,12+2*L+T.dwell,1.2);
+  }
+}
+
+/* ---------- scenarios --------------------------------------------------
+   One kernel for every case, so the horizon is the same shape throughout.
+   Each case opens a few steps before its event, repeats it, and runs on.
+   ----------------------------------------------------------------------- */
+const SCENARIOS=[
+
+{ id:"overview", name:"Overview example",
+  td:{var:0.055,pull:0.40,dist:1.0,dwell:9,tlen:6,seed:37},
+  story:"",
+  build(T){
+    const r=rngFrom(T.seed|0), s=new Stream();
+    s.walk(640,r,{sd:T.var*0.85,pull:T.pull*1.35});
+    const start=s.n;
+    // Six excursions, spread by the golden angle so no two land together, with
+    // the transition sharpening and the reach lengthening as the stream goes on.
+    const GA=2.39996;
+    const sharp=[6,2,5,1,4,2], reach=[0.42,0.95,0.62,1.28,0.78,1.10], stay=[10,5,14,4,8,6];
+    for(let c=0;c<6;c++){
+      s.walk(c?13:16,r,{sd:T.var,pull:T.pull*1.15,tag:c===0?"ordinary life":null});
+      const far=cpolar(Math.tanh(T.dist*reach[c]/2),0.6+c*GA);
+      const L=Math.max(1,Math.round(T.tlen*sharp[c]/6));
+      s.glide(far,L,r,{jit:0.07,tag:L>=4?"a slow transition out":"a sharp transition out"});
+      s.dwell(far,stay[c],r,{jit:0.18});
+      s.glide(C(0,0),Math.max(1,Math.round(L*0.8)),r,{jit:0.07,tag:"and back"});
+    }
+    return {traj:[{id:"o",label:"actual trajectory",color:"#2e7d74",steps:s.out,nowAt:start+34}]};
+  }},
+
+{ id:"ordinary", name:"Fig. 1a — ordinary stream",
+  td:{var:0.042,pull:0.46,dist:0.4,dwell:10,tlen:5,seed:41},
+  story:"<b>Within the horizon.</b> A typical trajectory, variable but never leaving the horizon, so nothing drops out of the record. The same route is run in the morning and again in the evening with a long day at the desk between them — the two runs feel close although the day feels long.",
+  build(T){
+    const r=rngFrom(T.seed|0), s=new Stream();
+    s.walk(640,r,{sd:T.var,pull:T.pull*1.3});
+    const start=s.n;
+    ordinaryLife(s,r,T,5);
+    return {traj:[{id:"b",label:"ordinary stream",color:"#2b6e8f",steps:s.out,nowAt:start+24}]};
+  }},
+
+{ id:"altered", name:"Fig. 1b — a first altered state, and the return",
+  td:{var:0.09,pull:0.28,dist:1.0,dwell:14,tlen:6,seed:29},
+  story:"<b>Out and back.</b> A life that has never been there, then a first entry into a markedly altered region and a return. Watch the episode while you are in it, and watch it fall out of the horizon once you are back. How much of the past survives the crossing depends on how fast it is — the transition slider.",
+  build(T){
+    const r=rngFrom(T.seed|0), s=new Stream();
+    s.walk(640,r,{sd:T.var,pull:T.pull*1.2});
+    const start=s.n;
+    alteredLife(s,r,T,4);
+    return {traj:[{id:"g",label:"first altered state",color:"#c7941e",steps:s.out,nowAt:start+8}]};
+  }},
+
+{ id:"both", name:"Case 1 — both trajectories, one vantage",
+  td:{var:0.045,pull:0.44,dist:1.0,dwell:14,tlen:6,seed:29},
+  story:"<b>Two trajectories, one vantage.</b> The ordinary stream and the one that went through an altered region, on the same clock. From baseline the gold stream is objectively the longer yet feels the shorter. Advance the vantage into the altered region and the asymmetry reverses.",
+  build(T){
+    const r1=rngFrom((T.seed+13)|0), r2=rngFrom(T.seed|0);
+    const a=new Stream(), b=new Stream();
+    a.walk(640,r1,{sd:T.var*0.9,pull:T.pull*1.3});
+    b.walk(640,r2,{sd:T.var,pull:T.pull*1.2});
+    const start=b.n;
+    ordinaryLife(a,r1,{...T,var:T.var*0.9},4);
+    alteredLife(b,r2,T,4);
+    return {traj:[
+      {id:"blue",label:"ordinary",color:"#2b6e8f",steps:a.out,nowAt:start+CYC+20},
+      {id:"gold",label:"went out and back",color:"#c7941e",steps:b.out,nowAt:start+CYC+20}]};
+  }},
+
+{ id:"dream_amnesia", name:"Case 2 — dream amnesia",
+  td:{var:0.09,pull:0.28,dist:1.3,dwell:20,tlen:5,seed:7},
+  story:"<b>Dream amnesia.</b> A night is several short dreams, each somewhere else on the disc, reached by jumps rather than walks. While you dream, the dream is the present and waking life falls outside. On waking the jumps reverse and the night is gone — scattered too far out to be admitted at any depth.",
+  build(T){
+    const r=rngFrom(T.seed|0), s=new Stream();
+    s.walk(640,r,{sd:T.var,pull:T.pull*1.2});
+    const start=s.n;
+    for(let c=0;c<3;c++){
+      s.walk(10,r,{sd:T.var*0.75,pull:T.pull*1.4,tag:"before sleep"});
+      dreamNight(s,r,T,c);
+      s.jump(C(0,0),r,{jit:0.09,tag:"waking"});
+      s.walk(26,r,{sd:T.var*0.85,pull:T.pull*1.3});
+    }
+    return {traj:[{id:"d",label:"dream amnesia",color:"#7e4a9e",steps:s.out,nowAt:start+5}]};
+  }},
+
+{ id:"dream_recall", name:"Case 3 — partial dream recall",
+  td:{var:0.09,pull:0.28,dist:0.35,dwell:20,tlen:5,seed:23},
+  story:"<b>Partial recall.</b> The same scattered night, but the dreams land nearer baseline and survive waking. Keep playing and watch them stay inside the horizon for a while and then slip out one by one — the composite self collapses back into dream amnesia.",
+  build(T){
+    const r=rngFrom(T.seed|0), s=new Stream();
+    s.walk(640,r,{sd:T.var,pull:T.pull*1.2});
+    const start=s.n;
+    for(let c=0;c<3;c++){
+      s.walk(10,r,{sd:T.var*0.75,pull:T.pull*1.4,tag:"before sleep"});
+      dreamNight(s,r,T,c);
+      s.jump(C(0,0),r,{jit:0.09,tag:"waking"});
+      s.walk(34,r,{sd:T.var*0.85,pull:T.pull*1.3});
+    }
+    return {traj:[{id:"p",label:"partial recall",color:"#a878c4",steps:s.out,nowAt:start+5}]};
+  }},
+
+{ id:"chaotic", name:"Case 4 — a chaotic stream",
+  td:{var:0.10,pull:0.24,dist:0.95,dwell:8,tlen:2,seed:67},
+  story:"<b>Turbulence.</b> Brief calm, then the stream throws itself around the disc — short stays in many unrelated places. Duration stretches and heterogeneity climbs while presence falls away, because almost nothing recent resembles anything else.",
+  build(T){
+    const r=rngFrom(T.seed|0), s=new Stream();
+    s.walk(640,r,{sd:T.var*0.55,pull:T.pull*1.5});
+    const start=s.n;
+    for(let c=0;c<5;c++){
+      s.walk(10,r,{sd:T.var*0.35,pull:T.pull*1.8,tag:c===0?"brief calm":null});
+      for(let k=0;k<4;k++){
+        const g=cpolar(Math.tanh(T.dist*(0.45+0.8*r())/2),r()*6.2832);
+        s.glide(g,2,r,{jit:0.12,tag:(c===0&&k===0)?"turbulence":null});
+        s.dwell(g,Math.max(2,Math.round(T.dwell/3)),r,{jit:0.22});
+      }
+      s.walk(10,r,{sd:T.var*2.2,pull:T.pull*0.3});
+    }
+    return {traj:[{id:"c",label:"chaotic stream",color:"#a8443c",steps:s.out,nowAt:start+6}]};
+  }},
+
+{ id:"rapid", name:"Case 5 — a rapid shift with no return",
+  td:{var:0.10,pull:0.24,dist:1.0,dwell:34,tlen:3,seed:101},
+  story:"<b>No return.</b> The shift is fast enough and far enough that nothing intermediate stays within the horizon, so even recent states fall beyond it and duration contracts to the present alone. Then the unfamiliar configurations accumulate density and a competing attractor consolidates, with the lifetime record out of reach behind it.",
+  build(T){
+    const r=rngFrom(T.seed|0), s=new Stream(), far=atRegion("dissociative",T.dist);
+    s.walk(640,r,{sd:T.var,pull:T.pull*1.2});
+    const start=s.n;
+    s.walk(14,r,{sd:T.var,pull:T.pull,tag:"ordinary"});
+    s.glide(far,Math.max(1,Math.round(T.tlen)),r,{jit:0.1,tag:"the shift"});
+    s.walk(T.dwell+80,r,{sd:T.var*0.9,pull:T.pull*1.35,centre:far,tag:"a new attractor"});
+    return {traj:[{id:"r",label:"rapid shift",color:"#c7941e",steps:s.out,nowAt:start+6}]};
+  }}
+];
+</script>
+<script>
+"use strict";
+/* ===========================  ENGINE  =================================== */
+const P={ lambda:16, wtop:0.40, wbot:0.18, cpow:1.5, fringe:0.14, dynamic:false,
+          nlayer:58, domeH:1.0, warp:1.0, warpq:2.0, simw:true, proj:"radial", lstyle:"shells", bw:0.12, sigma:0.24, kappa:1.0, beta:0.45, gamma:1.2, delta:1.2, hopMin:5, sdisc:1.0,
+          elev:16, azim:-24, zoom:1.0, speed:3.5, section:0.4189,
+          recentre:true, show:{cone:1,layers:1,floor:1,tess:1,shadow:1,inacc:1,bridge:1,dist:1,future:0,iso:0,tags:1} };
+
+const S={ scen:null, world:null, playing:false, view:"both", sel:null, history:[], tp:null };
+
+/* ---- expand step list into layer slots (gaps consume no conscious time) -- */
+function expand(steps){
+  const slots=[]; let ord=-1;
+  for(const st of steps){
+    if(st.type==="gap"){
+      const n=st.n||3;
+      for(let j=1;j<=n;j++) slots.push({kind:"gapmark",ord:ord+j/(n+1),label:st.label});
+    }else{
+      ord+=1; slots.push({kind:"state",z:st.z,ord,tag:st.tag});
+    }
+  }
+  return slots;
+}
+function prepare(scen,T){
+  const built=scen.build(T);
+  const traj=built.traj.map(t=>{
+    const slots=expand(t.steps);
+    const states=slots.filter(s=>s.kind==="state");
+    let nowIdx=Math.min(t.nowAt===undefined?states.length-1:t.nowAt, states.length-1);
+    return {...t,slots,states,nowState:nowIdx,maxState:states.length-1};
+  });
+  return {traj, nowState:traj[0].nowState, maxNow:Math.min(...traj.map(t=>t.maxState))};
+}
+
+/* ---- the kernel ------------------------------------------------------- */
+/* magnification is a lens only: states and the kernel are scaled together, so
+   membership is computed in model units and never changes with the slider */
+const dispS=(r)=>r<=0?0:Math.tanh(P.sdisc*Math.atanh(Math.min(r,0.999999)));
+const disp=(z)=>{ const r=Math.min(cabs(z),0.999999); if(r<1e-9) return z;
+  return cscale(z, dispS(r)/r); };
+const hOf =(a)=>P.domeH*Math.exp(-a/P.lambda);
+/* similarity gradient within a layer: q=2 is the paraboloid of Fig. 2 */
+const simW=(r)=>Math.max(0,1-P.warp*Math.pow(Math.max(r,0),P.warpq));
+
+/* ---- radial placement ------------------------------------------------
+   "radial"  : drawn radius = dissimilarity. A state of fixed dissimilarity
+               traces a vertical line through the stack.
+   "area"    : the state keeps the FRACTION OF THE LAYER'S SURFACE it
+               encloses. A tall recent layer carries more surface in its
+               sloped outer ring, so the same state sits further out there
+               than on a flattened old layer — the locus flares toward now,
+               like the horizon cone.
+   "arc"     : the same idea taken along the layer's profile length only.
+   The placement is depiction: membership and every readout stay on the
+   model radius, so no number moves when the mode changes.
+   -------------------------------------------------------------------- */
+let TAB=new Map();
+function layerTab(h){
+  const key=h.toFixed(5); let t=TAB.get(key); if(t) return t;
+  const N=72, area=new Float64Array(N+1), arc=new Float64Array(N+1);
+  let a=0,l=0;
+  for(let i=1;i<=N;i++){
+    const r0=(i-1)/N, r1=i/N, rm=0.5*(r0+r1), dr=r1-r0;
+    const slope=h*P.warp*P.warpq*Math.pow(Math.max(rm,1e-6),P.warpq-1);
+    const g=Math.sqrt(1+slope*slope);
+    a+=2*Math.PI*rm*g*dr; l+=g*dr; area[i]=a; arc[i]=l;
+  }
+  t={area,arc,N}; TAB.set(key,t); return t;
+}
+function invertCum(cum,N,frac){
+  const target=Math.max(0,Math.min(1,frac))*cum[N];
+  let i=1; while(i<=N&&cum[i]<target) i++;
+  if(i>N) return 1;
+  const lo=cum[i-1],hi=cum[i];
+  return (i-1+(target-lo)/Math.max(hi-lo,1e-12))/N;
+}
+function layerR(rv,h){
+  if(P.proj==="radial"||h<1e-4) return rv;
+  const t=layerTab(h);
+  return P.proj==="area"?invertCum(t.area,t.N,rv*rv):invertCum(t.arc,t.N,rv);
+}
+const uOf =(a)=>Math.exp(-a/P.lambda);
+const wCone=(u)=>P.wbot+(P.wtop-P.wbot)*Math.pow(Math.max(u,0),P.cpow);
+function membership(rho,b){
+  const f=P.fringe; if(f<=1e-4) return rho<=b?1:0;
+  const lo=b*(1-f), hi=b*(1+f);
+  if(rho<=lo) return 1; if(rho>=hi) return 0;
+  const t=(hi-rho)/(hi-lo); return t*t*(3-2*t);
+}
+
+/* ---- build one frame for one trajectory ------------------------------- */
+function frameOf(t, nowStateIdx){
+  const states=t.states, nowS=states[Math.min(nowStateIdx,states.length-1)];
+  const nowZ=nowS.z, ordNow=nowS.ord;
+  const ctr=(z)=>P.recentre?recentre(z,nowZ):z;
+
+  // slots inside the visible window, newest first
+  const win=[];
+  for(let i=t.slots.length-1;i>=0;i--){
+    const s=t.slots[i]; if(s.ord>ordNow+1e-9) continue;
+    const a=ordNow-s.ord; if(a>P.nlayer) break;
+    win.push({slot:s,age:a,i});
+  }
+  // local density (for the dynamic kernel)
+  let dens=null;
+  if(P.dynamic){
+    const st=win.filter(w=>w.slot.kind==="state");
+    dens=st.map(w=>{let c=0;for(const v of st) if(hdist(w.slot.z,v.slot.z)<0.4) c++; return Math.min(1,(c-1)/8);});
+  }
+  let di=0;
+  const L=win.map(w=>{
+    const a=w.age, h=hOf(a), u=uOf(a);
+    const o={kind:w.slot.kind, age:a, h, u, tag:w.slot.tag, label:w.slot.label, idx:w.i, ord:w.slot.ord};
+    if(w.slot.kind==="state"){
+      const zm=ctr(w.slot.z), rhoM=Math.min(cabs(zm),0.999);
+      const z=disp(zm), rho=Math.min(cabs(z),0.999);
+      let b=wCone(u); if(P.dynamic) b*=1+0.6*(dens[di++]||0);
+      o.z=z; o.zRaw=w.slot.z; o.rho=rho; o.rhoM=rhoM; o.phi=Math.atan2(z.y,z.x);
+      o.s=simW(rhoM);                       // similarity weight, model units — never moves with the view
+      o.rd=layerR(rho,h);                   // where it is drawn across this layer
+      o.zd=rho>1e-9?cscale(z,o.rd/rho):C(0,0);
+      o.y=Math.max(0,h*simW(o.rd));
+      o.w=u*(P.simw?o.s:1);                 // two-dimensional weight: recency × similarity
+      o.wc=b; o.m=membership(rhoM,b);
+    }else{
+      o.y=Math.max(0,h*0.86); o.wc=wCone(u);
+    }
+    return o;
+  });
+
+  /* ---------------- derived dimensions ---------------- */
+  const St=L.filter(o=>o.kind==="state");                 // newest → oldest
+  // unroll the 2-D walk onto a signed radial axis: |sx| is always the true
+  // dissimilarity to the present, the side only records which way it wandered
+  let sgn=0, pphi=null, prho=0;
+  for(let k=St.length-1;k>=0;k--){
+    const o=St[k];
+    if(sgn===0) sgn=Math.cos(o.phi-P.section)>=0?1:-1;
+    else if(o.rho>0.08&&prho>0.08){
+      let dp=o.phi-pphi; while(dp>Math.PI)dp-=2*Math.PI; while(dp<-Math.PI)dp+=2*Math.PI;
+      if(Math.abs(dp)>Math.PI/2) sgn=-sgn;
+    }
+    o.sx=sgn*o.rd; pphi=o.phi; prho=o.rho;
+  }
+  let dur=0, objDur=0, objW=0, accW=0, totW=0;
+  for(let k=0;k<St.length-1;k++){
+    const d=hdist(St[k].zRaw,St[k+1].zRaw);
+    objDur+=d; objW+=St[k].w*d; dur+=St[k].m*St[k+1].m*St[k].w*d;
+  }
+  for(const o of St){ accW+=o.m*o.w; totW+=o.u; }
+  const presence=totW>0?accW/totW:0;
+
+  // heterogeneity: effective number of distinct accessible configurations
+  let num=0,den=0; const s2=2*P.sigma*P.sigma;
+  for(let i=0;i<St.length;i++){
+    const wi=St[i].m*St[i].w; if(wi<1e-6) continue; num+=wi;
+    for(let j=0;j<St.length;j++){
+      const wj=St[j].m*St[j].w; if(wj<1e-6) continue;
+      den+=wi*wj*Math.exp(-Math.pow(hdist(St[i].zRaw,St[j].zRaw),2)/s2);
+    }
+  }
+  const het=den>0?(num*num)/den:0;
+
+  // Temporal distance as the cheapest route from a past moment to now. Two
+  // kinds of step are allowed: walking the stream, which costs the duration
+  // increment, and stepping straight across a resemblance, which costs the
+  // dissimilarity. Similarity therefore pulls a moment closer while the
+  // intervening trajectory pushes it away, and a subjective bridge is simply
+  // a route that takes the resemblance shortcut.
+  for(let k=0;k<St.length;k++){ St[k].dNow=hdist(St[k].zRaw,nowZ); St[k].td=Infinity; St[k].hopped=false; }
+  const ix=[]; for(let k=0;k<St.length;k++) if(St[k].m>=0.5) ix.push(k);
+  const N=ix.length;
+  if(N){
+    const D=new Float64Array(N).fill(Infinity), seen=new Uint8Array(N),
+          via=new Int32Array(N).fill(-1), hop=new Uint8Array(N);
+    D[0]=0;
+    for(let it=0;it<N;it++){
+      let bi=-1,bd=Infinity;
+      for(let i=0;i<N;i++) if(!seen[i]&&D[i]<bd){ bd=D[i]; bi=i; }
+      if(bi<0) break; seen[bi]=1;
+      const a=St[ix[bi]];
+      for(let j=0;j<N;j++){
+        if(seen[j]) continue;
+        const c=St[ix[j]], dd=hdist(a.zRaw,c.zRaw);
+        let w=Infinity, isHop=0;
+        if(Math.abs(ix[bi]-ix[j])===1) w=St[Math.min(ix[bi],ix[j])].w*dd;   // walk the stream
+        if(Math.abs(a.age-c.age)>=P.hopMin){
+          // Crossing a resemblance costs something to make at all, so a chain
+          // of small hops never beats walking. That cost falls with the
+          // otherness of the two states, which is the model's claim that
+          // bridging strengthens with distance from baseline.
+          const oth=Math.min(2*Math.atanh(Math.min(cabs(a.zRaw),0.999)),
+                             2*Math.atanh(Math.min(cabs(c.zRaw),0.999)));
+          // Resemblance compresses the interval, it does not abolish it. What
+          // the crossing cannot cancel is the span it reaches over, attenuated
+          // by how alike the two moments actually are: identical states carry
+          // almost nothing, merely adjacent ones carry nearly the whole span.
+          const sim=Math.exp(-(dd*dd)/(2*P.sigma*P.sigma));
+          const span=Math.abs(a.age-c.age)/Math.max(P.nlayer,1);
+          const wH=P.kappa*dd+P.beta*Math.exp(-P.gamma*oth)+P.delta*span*(1-sim);
+          if(wH<w){ w=wH; isHop=1; }
+        }
+        if(w<Infinity&&D[bi]+w<D[j]){ D[j]=D[bi]+w; via[j]=bi; hop[j]=isHop; }
+      }
+    }
+    for(let j=0;j<N;j++){
+      St[ix[j]].td=D[j];
+      let p=j, h=false, guard=0;
+      while(p>=0&&guard++<N){ if(hop[p]) h=true; p=via[p]; }
+      St[ix[j]].hopped=h;
+    }
+  }
+  // the same distance with the shortcuts forbidden, so the saving a shortcut
+  // buys can be read off directly
+  let objRun=0, walk=0, broken=false, nStep=0;
+  for(let k=0;k<St.length;k++){
+    if(k>0){
+      objRun+=hdist(St[k-1].zRaw,St[k].zRaw);
+      if(St[k].m<0.5||St[k-1].m<0.5) broken=true;
+      else { walk+=St[k-1].w*hdist(St[k-1].zRaw,St[k].zRaw); nStep++; }
+    }
+    St[k].objLen=objRun;
+    St[k].tdWalk=broken?Infinity:walk;   // walking, and only where the stream stayed accessible
+    St[k].oth=2*Math.atanh(Math.min(cabs(St[k].zRaw),0.999));
+  }
+  // The mean cost of one accessible step, which is the only yardstick the
+  // horizon itself supplies. Everything below is measured against it.
+  const meanStep=nStep>0?walk/nStep:0;
+
+  // Nothing outside the DTI horizon can enter any of these readouts, temporal
+  // distance included. There is no distance to a moment that is not there, so
+  // the target is the oldest moment still *inside* the horizon, the route runs
+  // only through accessible states, and the yardstick is the horizon's own
+  // mean step. How much past is available at all is not this number's job -
+  // that is self-presence, and the two are read together.
+  let tState=null;
+  for(let k=St.length-1;k>=0;k--){ if(St[k].m>=0.5&&isFinite(St[k].td)){ tState=St[k]; break; } }
+  const tAge=tState?Math.max(tState.age,1):0;
+  const walkT=tState&&isFinite(tState.tdWalk)?tState.tdWalk:Infinity;
+  // Subjective distance per layer of elapsed time, against what one ordinary
+  // accessible step costs. 1 means the past is as far as its own steps imply,
+  // below 1 means resemblance has pulled it closer.
+  const perLayer=tState?tState.td/tAge:0;
+  const td=meanStep>1e-9?perLayer/meanStep:0;
+  const save=tState&&isFinite(walkT)&&walkT>1e-9?(walkT-tState.td)/walkT:(tState&&tState.hopped?1:0);
+  // A bridge is a resemblance carrying the reach where walking cannot, either
+  // because the stream between is out of the horizon or because the shortcut
+  // is markedly cheaper. Both endpoints are inside the horizon by construction.
+  // The divergence test, stated purely inside the horizon: the distant moment
+  // resembles now, while the accessible stream between them resembles neither.
+  // That is what makes a resemblance a bridge rather than ordinary continuity.
+  let midMax=0;
+  if(tState){
+    for(let k=1;k<St.length;k++){
+      const o=St[k];
+      if(o===tState) break;
+      if(o.m<0.5) continue;                 // only what the horizon actually holds
+      if(o.dNow>midMax) midMax=o.dNow;
+    }
+  }
+  const diverged=!!tState&&midMax>=2.0*Math.max(tState.dNow,0.06);
+  const bridged=!!tState&&tState.hopped&&td<0.75&&diverged;
+  const regime=bridged?"bridged":"continuous";
+  const walkable=isFinite(walkT);
+
+  return {t,nowZ,nowS,L,St,ordNow,
+    m:{presence,het,dur,objDur,objW,ratio:objW>0?dur/objW:0,
+       td,save,anchorAge:tAge,tState,walkable,meanStep,midMax,diverged,
+       bridged,regime}};
+}
+function buildFrames(){
+  TAB.clear();
+  const w=S.world; return w.traj.map(t=>frameOf(t, Math.min(w.nowState,t.maxState)));
+}
+
+/* ---- 1-D densities along the cross-section axis ----------------------- */
+function sectionX(z){           // signed radial coordinate in the section plane
+  const ph=Math.atan2(z.y,z.x)-P.section;
+  return Math.min(cabs(z),0.999)*(Math.cos(ph)>=0?1:-1);
+}
+function kde(xs,ws,n=180,bw=P.bw){
+  const out=new Float64Array(n); const inv=1/(bw*Math.sqrt(2*Math.PI));
+  for(let k=0;k<n;k++){
+    const x=-1+2*k/(n-1); let s=0;
+    for(let i=0;i<xs.length;i++){ const d=(x-xs[i])/bw; s+=ws[i]*Math.exp(-0.5*d*d); }
+    out[k]=s*inv;
+  }
+  return out;
+}
+function densities(fr){
+  const nowZ=fr.nowZ, ctr=(z)=>P.recentre?recentre(z,nowZ):z;
+  const life=[],lw=[],rec=[],rw=[],acc=[],aw=[];
+  const all=fr.t.states;
+  const upto=fr.nowS.ord;
+  // The lifetime curve is a reference shape, not a mass readout, so it is
+  // drawn to its own peak and can never clip. What stops a short excursion
+  // from appearing to rewrite it is the length of the ordinary history behind
+  // it, not the scaling.
+  for(const s of all){ if(s.ord>upto) continue; life.push(sectionX(disp(ctr(s.z)))); lw.push(1); }
+  const bwL=Math.max(P.bw,0.09);
+  let totU=0;
+  for(const o of fr.St){ rec.push(o.sx); rw.push(o.u); acc.push(o.sx); aw.push(o.m*o.w); totU+=o.u; }
+  // One fixed scale for both curves, derived from the total recency weight in
+  // the window rather than from this frame's peak. Re-normalising per frame
+  // made the accessible curve fill the lane however little mass it held.
+  const ref=totU/(Math.max(P.bw,0.01)*2.5066)*1.05;
+  const lifeC=kde(life,lw,180,bwL);
+  let lifeRef=1e-9; for(const v of lifeC) if(v>lifeRef) lifeRef=v;
+  return {life:lifeC, rec:kde(rec,rw), acc:kde(acc,aw), ref, lifeRef:lifeRef/0.97};
+}
+</script>
+<script>
+"use strict";
+/* ===========================  3D RENDERER  ============================== */
+const INK="#16181a", LINE="rgba(45,48,52,", GREEN="#5a9b74", TDC="#5f7d6f";
+const FSER='"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif';
+const YOFF=0.40, FOC=7.4, FLOOR=-0.055;
+let hit3d=[];
+
+function mkCanvas(cv){
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  const r=cv.getBoundingClientRect();
+  const w=Math.max(10,Math.round(r.width)), h=Math.max(10,Math.round(r.height));
+  if(cv._w!==w||cv._h!==h||cv._d!==dpr){ cv.width=w*dpr; cv.height=h*dpr; cv._w=w; cv._h=h; cv._d=dpr; }
+  const ctx=cv.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
+  return {ctx,w,h};
+}
+function camera(w,h){
+  const A=P.azim*Math.PI/180, E=P.elev*Math.PI/180;
+  const ca=Math.cos(A),sa=Math.sin(A),ce=Math.cos(E),se=Math.sin(E);
+  const sc=Math.min(w*0.50,h*0.74)*P.zoom, cx=w/2, cy=h*0.52;
+  return function(X,Y,Z){
+    const y=Y-YOFF;
+    const x1=X*ca+Z*sa, z1=-X*sa+Z*ca;
+    const y2=y*ce+z1*se, d=z1*ce-y*se;
+    const f=FOC/(FOC+d);
+    return [cx+x1*f*sc, cy-y2*f*sc, d, f*sc];
+  };
+}
+const ringPts=(pj,r,y,n=56)=>{const a=[];for(let i=0;i<=n;i++){const t=2*Math.PI*i/n;a.push(pj(r*Math.cos(t),y,r*Math.sin(t)));}return a;};
+function poly(ctx,pts,close){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));if(close)ctx.closePath();}
+function hull(pts){
+  const p=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+  const lo=[],up=[];
+  for(const q of p){ while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop(); lo.push(q); }
+  for(let i=p.length-1;i>=0;i--){const q=p[i]; while(up.length>=2&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop(); up.push(q);}
+  lo.pop(); up.pop(); return lo.concat(up);
+}
+
+function render3D(frames){
+  const cv=document.getElementById("c3d"); const {ctx,w,h}=mkCanvas(cv);
+  const pj=camera(w,h); hit3d=[];
+  const f0=frames[0], nowZ=f0?f0.nowZ:C(0,0);
+  const map=(z)=>disp(P.recentre?recentre(z,nowZ):z);
+
+  /* ---------- the state-space basis ---------- */
+  if(P.show.floor){
+    const rim=ringPts(pj,1,FLOOR,96);
+    poly(ctx,rim,true); ctx.fillStyle="rgba(247,248,250,0.95)"; ctx.fill();
+    ctx.lineWidth=0.6; ctx.strokeStyle=LINE+"0.12)";
+    for(let k=0;k<12;k++){
+      const th=k*Math.PI/6, pts=[];
+      for(let i=0;i<=40;i++){ const z=map(cpolar(Math.tanh((i/40*3.6)/2),th)); pts.push(pj(z.x,FLOOR,z.y)); }
+      poly(ctx,pts,false); ctx.stroke();
+    }
+    for(const hr of [0.5,1,1.5,2,2.5,3,3.6]){
+      const rr=Math.tanh(hr/2), pts=[];
+      for(let i=0;i<=80;i++){ const z=map(cpolar(rr,2*Math.PI*i/80)); pts.push(pj(z.x,FLOOR,z.y)); }
+      ctx.strokeStyle=LINE+(hr===1?"0.24)":"0.12)"); ctx.lineWidth=hr===1?0.9:0.6;
+      poly(ctx,pts,true); ctx.stroke();
+    }
+    if(P.show.tess){
+      // symbolic density of ordinary states: densest around the historical
+      // baseline, thinning toward the periphery, and carried along by the
+      // re-centring, so the knot drifts with the baseline marker
+      const rings=[[0.22,12],[0.58,10],[0.98,8],[1.44,6],[2.00,5],[2.70,4]];
+      for(let ri=0;ri<rings.length;ri++){
+        const hr=rings[ri][0], n=rings[ri][1], rr=Math.tanh(hr/2), dens=Math.exp(-hr*0.42);
+        for(let k=0;k<n;k++){
+          const z=map(cpolar(rr,2*Math.PI*(k+0.37*ri)/n));
+          if(cabs(z)>0.99) continue;
+          const p=pj(z.x,FLOOR,z.y);
+          const sz=Math.max(0.6,Math.min(2.7,(1.0+1.9*dens)*p[3]/225));
+          ctx.fillStyle="rgba(45,48,52,"+(0.10+0.36*dens).toFixed(3)+")";
+          ctx.beginPath(); ctx.arc(p[0],p[1],sz,0,6.284); ctx.fill();
+        }
+      }
+      const z0=map(C(0,0)), p0=pj(z0.x,FLOOR,z0.y);
+      ctx.fillStyle="rgba(45,48,52,0.5)";
+      ctx.beginPath(); ctx.arc(p0[0],p0[1],Math.max(0.8,2.9*p0[3]/225),0,6.284); ctx.fill();
+    }
+    poly(ctx,rim,true); ctx.strokeStyle=LINE+"0.45)"; ctx.lineWidth=1.1; ctx.stroke();
+  }
+
+  /* ---------- trajectory shadow on the basis ---------- */
+  if(P.show.shadow) for(const fr of frames){
+    const pts=fr.St.map(o=>pj(o.z.x,FLOOR,o.z.y));
+    ctx.strokeStyle=fr.t.color+"2e"; ctx.lineWidth=1.3; poly(ctx,pts,false); ctx.stroke();
+  }
+
+  /* ---------- layer surfaces ---------- */
+  if(P.show.layers){
+    const shells=P.lstyle==="shells", NSH=shells?16:10;
+    const umin=uOf(P.nlayer);
+    for(let i=NSH;i>=0;i--){
+      // sampled evenly in height, so the shells spread through the dome
+      // instead of piling up into a dark disc at the base
+      const u=shells?(1-(i/NSH)*(1-umin)):uOf(P.nlayer*i/NSH);
+      const a=shells?(-P.lambda*Math.log(Math.max(u,1e-6))):(P.nlayer*i/NSH);
+      const hh=P.domeH*u, pts=[];
+      for(const rr of [0.2,0.45,0.68,0.87,1.0]){ const R=dispS(rr), y=Math.max(0,hh*simW(rr));
+        for(let k=0;k<34;k++){ const th=2*Math.PI*k/34; pts.push(pj(R*Math.cos(th),y,R*Math.sin(th))); } }
+      pts.push(pj(0,hh,0));
+      poly(ctx,hull(pts),true);
+      if(shells){
+        ctx.fillStyle="rgba(140,147,156,"+(0.013+0.017*(1-u)).toFixed(4)+")"; ctx.fill();
+        ctx.strokeStyle=LINE+(0.055+0.13*Math.pow(u,0.4)).toFixed(3)+")"; ctx.lineWidth=0.6; ctx.stroke();
+      }else{
+        if(i>0&&u>0.1){ ctx.fillStyle="rgba(152,158,164,0.03)"; ctx.fill(); }
+        ctx.strokeStyle=LINE+(0.06+0.2*Math.pow(u,0.5)).toFixed(3)+")"; ctx.lineWidth=0.7; ctx.stroke();
+      }
+    }
+    if(!shells){
+      const hh=hOf(0);
+      ctx.strokeStyle=LINE+"0.2)"; ctx.lineWidth=0.7;
+      for(const rr of [0.3,0.55,0.78,0.95]) { poly(ctx,ringPts(pj,dispS(rr),Math.max(0,hh*simW(rr)),56),true); ctx.stroke(); }
+      for(let k=0;k<12;k++){
+        const th=k*Math.PI/6, pts=[];
+        for(let i=0;i<=28;i++){ const rr=i/28, R=dispS(rr); pts.push(pj(R*Math.cos(th),Math.max(0,hh*simW(rr)),R*Math.sin(th))); }
+        poly(ctx,pts,false); ctx.stroke();
+      }
+    }
+  }
+
+  /* ---------- DTI-horizon funnel ---------- */
+  if(P.show.cone){
+    const NR=24, NA=30, rings=[];
+    for(let i=0;i<=NR;i++){
+      const a=P.nlayer*i/NR, u=uOf(a), hh2=hOf(a), b=layerR(dispS(wCone(u)),hh2), y=Math.max(0,hh2*simW(b));
+      rings.push({b,y,pts:ringPts(pj,b,y,NA)});
+    }
+    const quads=[];
+    for(let i=0;i<NR;i++) for(let k=0;k<NA;k++){
+      const A=rings[i].pts[k],B=rings[i].pts[k+1],Cc=rings[i+1].pts[k+1],D=rings[i+1].pts[k];
+      quads.push({d:(A[2]+B[2]+Cc[2]+D[2])/4,q:[A,B,Cc,D]});
+    }
+    quads.sort((x,y)=>y.d-x.d);
+    ctx.fillStyle="rgba(124,131,138,0.11)";
+    for(const q of quads){ poly(ctx,q.q,true); ctx.fill(); }
+    ctx.strokeStyle="rgba(104,111,118,0.5)"; ctx.lineWidth=1.2;
+    poly(ctx,rings[0].pts,true); ctx.stroke();
+    ctx.strokeStyle="rgba(104,111,118,0.26)"; ctx.lineWidth=0.75;
+    for(let i=3;i<NR;i+=3){ poly(ctx,rings[i].pts,true); ctx.stroke(); }
+    const q=rings[0].pts[Math.round(NA*0.62)];
+    ctx.fillStyle="rgba(22,24,26,0.78)"; ctx.font="italic 12.5px "+FSER;
+    ctx.textAlign="right"; ctx.fillText("DTI-horizon",q[0]-7,q[1]-5); ctx.textAlign="left";
+    const yH=hOf(P.nlayer), e=pj(-1.0,yH,0);
+    ctx.fillStyle="rgba(22,24,26,0.72)"; ctx.font="italic 12px "+FSER;
+  }
+
+  /* ---------- iso-dissimilarity guides ---------- */
+  if(P.show.iso){
+    ctx.setLineDash([4,3]); ctx.lineWidth=1;
+    for(const r0 of [0.25,0.5,0.75]){
+      ctx.strokeStyle="rgba(46,125,116,"+(r0===0.5?"0.7":"0.38")+")";
+      for(let k=0;k<4;k++){
+        const th=k*Math.PI/2+P.azim*Math.PI/180*0, pts=[];
+        for(let a=0;a<=P.nlayer;a+=1){ const hh=hOf(a), rr=layerR(dispS(r0),hh);
+          pts.push(pj(rr*Math.cos(th),Math.max(0,hh*simW(rr)),rr*Math.sin(th))); }
+        poly(ctx,pts,false); ctx.stroke();
+      }
+      const hh=hOf(0), rr=layerR(dispS(r0),hh);
+      poly(ctx,ringPts(pj,rr,Math.max(0,hh*simW(rr)),44),true); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+  }
+
+  /* ---------- trajectories ---------- */
+  for(const fr of frames){
+    const col=fr.t.color, St=fr.St;
+    ctx.setLineDash([3,4]); ctx.lineWidth=1.1; ctx.strokeStyle=LINE+"0.42)";
+    for(const g of fr.L) if(g.kind==="gapmark"){ poly(ctx,ringPts(pj,0.34,g.y,40),true); ctx.stroke(); }
+    ctx.setLineDash([]);
+    for(let k=0;k<St.length-1;k++){
+      const a=St[k],b=St[k+1];
+      const pa=pj(a.zd.x,a.y,a.zd.y), pb=pj(b.zd.x,b.y,b.zd.y);
+      const acc=Math.min(a.m,b.m)>0.5, gp=Math.abs(a.ord-b.ord)>1.5;
+      if(!acc&&!P.show.inacc) continue;
+      ctx.beginPath(); ctx.moveTo(pa[0],pa[1]); ctx.lineTo(pb[0],pb[1]);
+      if(acc&&!gp){ ctx.strokeStyle=col; ctx.globalAlpha=0.55+0.45*Math.pow(a.u,0.3); ctx.lineWidth=2.2; }
+      else { ctx.strokeStyle=col; ctx.globalAlpha=0.2; ctx.lineWidth=1.1; ctx.setLineDash([2.5,3.5]); }
+      ctx.stroke(); ctx.globalAlpha=1; ctx.setLineDash([]);
+    }
+    for(const o of St){
+      if(o.m<0.05&&!P.show.inacc) continue;
+      const p=pj(o.zd.x,o.y,o.zd.y), r=2.0+3.9*Math.pow(o.u,0.5);
+      if(o.m>0.4){ ctx.beginPath(); ctx.arc(p[0],p[1],r+1.1,0,6.284);
+        ctx.fillStyle="rgba(255,255,255,0.85)"; ctx.fill(); }
+      ctx.beginPath(); ctx.arc(p[0],p[1],r,0,6.284);
+      ctx.fillStyle=col; ctx.globalAlpha=0.13+0.87*o.m; ctx.fill(); ctx.globalAlpha=1;
+      if(o.m>0.05&&o.m<0.95){ ctx.strokeStyle=col; ctx.globalAlpha=0.6; ctx.lineWidth=0.8; ctx.stroke(); ctx.globalAlpha=1; }
+      hit3d.push({x:p[0],y:p[1],r:Math.max(r,5),fr,o});
+    }
+    if(P.show.bridge&&fr.m.regime==="bridged"&&fr.m.tState&&fr.m.tState.m>=0.5){
+      const o=fr.m.tState, n=St[0];
+      const p1=pj(o.zd.x,o.y,o.zd.y), p2=pj(n.zd.x,n.y,n.zd.y);
+      ctx.setLineDash([5,4]); ctx.strokeStyle=TDC; ctx.lineWidth=1.6; ctx.globalAlpha=0.9;
+      ctx.beginPath(); ctx.moveTo(p1[0],p1[1]);
+      ctx.quadraticCurveTo((p1[0]+p2[0])/2-30,(p1[1]+p2[1])/2,p2[0],p2[1]); ctx.stroke();
+      ctx.setLineDash([]); ctx.globalAlpha=1;
+    }
+    const n=St[0];
+    if(n){ const p=pj(n.zd.x,n.y,n.zd.y);
+      ctx.beginPath(); ctx.arc(p[0],p[1],7.5,0,6.284); ctx.strokeStyle=col; ctx.lineWidth=1.4; ctx.stroke();
+      ctx.fillStyle=col; ctx.font="600 13px "+FSER;
+      ctx.fillText(frames.length>1?fr.t.label:"now",p[0]+11,p[1]-7+(frames.indexOf(fr)*15)); }
+    if(S.sel&&S.sel.fr.t.id===fr.t.id){ const o=S.sel.o, p=pj(o.zd.x,o.y,o.zd.y);
+      ctx.beginPath(); ctx.arc(p[0],p[1],9,0,6.284); ctx.strokeStyle=INK; ctx.lineWidth=1.2;
+      ctx.setLineDash([2,2.5]); ctx.stroke(); ctx.setLineDash([]); }
+  }
+
+  /* ---------- baseline marker, drawn last so it stays readable ---------- */
+  if(P.show.floor){
+    const b=map(C(0,0)), bp=pj(b.x,FLOOR,b.y);
+    ctx.strokeStyle="rgba(45,48,52,0.75)"; ctx.lineWidth=1.2;
+    ctx.beginPath(); ctx.arc(bp[0],bp[1],4.6,0,6.284); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(bp[0]-7.5,bp[1]); ctx.lineTo(bp[0]+7.5,bp[1]);
+    ctx.moveTo(bp[0],bp[1]-7.5); ctx.lineTo(bp[0],bp[1]+7.5); ctx.stroke();
+    ctx.fillStyle="rgba(22,24,26,0.84)"; ctx.font="italic 12.5px "+FSER;
+    ctx.fillText("baseline",bp[0]+11,bp[1]+13);
+  }
+}
+</script>
+<script>
+"use strict";
+/* ======================  2D CROSS-SECTION + PANELS  ===================== */
+let hit2d=[];
+function arrowHead(ctx,x,y,ang,s){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-s*Math.cos(ang-0.42),y-s*Math.sin(ang-0.42));ctx.lineTo(x-s*Math.cos(ang+0.42),y-s*Math.sin(ang+0.42));ctx.closePath();ctx.fill();}
+
+function render2D(frames){
+  const cv=document.getElementById("c2d"); const {ctx,w,h}=mkCanvas(cv); hit2d=[];
+  const showD=P.show.dist&&h>320;
+  const padX=Math.max(15,w*0.035), padT=34;
+  const availW=w-2*padX;
+  // The 2D dome is hung from the top of its pane rather than dropped to the
+  // bottom, so that it sits at roughly the same height as the 3D dome beside
+  // it, and the distributions follow directly beneath it instead of being
+  // pinned to the inset row. Any slack is left at the foot of the pane.
+  const distH=showD?176:0;
+  const availH=h-distH-padT-30;
+  const DW=availW, DH=Math.max(90,Math.min(availH,availW*0.72));
+  const HX=DW/2, cxp=w/2, domeH=DH, baseY=padT+DH+10;
+  const distTop=Math.min(h-distH, baseY+46);
+  const X=(x)=>cxp+x*HX, Y=(y)=>baseY-y*domeH/1.30*0.97;
+
+  ctx.font="11px var(--sans,sans-serif)";
+
+  /* ---- DTI cone region ---- */
+  if(P.show.cone){
+    const l=[],r=[];
+    for(let a=0;a<=P.nlayer;a+=0.5){
+      const u=uOf(a), hh2=hOf(a), b=layerR(dispS(wCone(u)),hh2), yy=Math.max(0,hh2*simW(b));
+      l.push([X(-b),Y(yy)]); r.push([X(b),Y(yy)]);
+    }
+    const top=[]; const b0=layerR(dispS(wCone(uOf(0))),hOf(0));
+    for(let i=0;i<=44;i++){ const rr=Math.abs(-b0+2*b0*i/44), sg=(-b0+2*b0*i/44)<0?-1:1;
+      top.push([X(sg*rr),Y(Math.max(0,hOf(0)*simW(rr)))]); }
+    ctx.beginPath();
+    top.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
+    r.forEach(p=>ctx.lineTo(p[0],p[1]));
+    for(let i=l.length-1;i>=0;i--) ctx.lineTo(l[i][0],l[i][1]);
+    ctx.closePath(); ctx.fillStyle="rgba(146,152,158,0.17)"; ctx.fill();
+    ctx.strokeStyle="rgba(120,126,132,0.34)"; ctx.lineWidth=0.9;
+    poly(ctx,l,false); ctx.stroke(); poly(ctx,r,false); ctx.stroke();
+  }
+
+  /* ---- layer arcs ---- */
+  if(P.show.layers){
+    const gaps=new Set();
+    for(const fr of frames) for(const o of fr.L) if(o.kind==="gapmark") gaps.add(Math.round(o.age*100)/100);
+    for(let a=0;a<=P.nlayer;a++){
+      const hh=hOf(a), pts=[];
+      for(let i=0;i<=80;i++){ const xm=-1+2*i/80, rr=Math.abs(xm), sg=xm<0?-1:1;
+        const yy=hh*simW(rr); if(yy>=0) pts.push([X(sg*dispS(rr)),Y(yy)]); }
+      ctx.strokeStyle=LINE+(a===0?"0.75)":(0.055+0.33*Math.pow(uOf(a),0.8)).toFixed(3)+")");
+      ctx.lineWidth=a===0?1.3:0.65; poly(ctx,pts,false); ctx.stroke();
+    }
+    for(const g of gaps){
+      const pts=[]; const hh=hOf(g)*0.86;
+      for(let i=0;i<=80;i++){ const xm=-1+2*i/80, rr=Math.abs(xm), sg=xm<0?-1:1;
+        const yy=hh*simW(rr); if(yy>=0) pts.push([X(sg*dispS(rr)),Y(yy)]); }
+      ctx.setLineDash([5,4]); ctx.strokeStyle=LINE+"0.6)"; ctx.lineWidth=1.1; poly(ctx,pts,false); ctx.stroke(); ctx.setLineDash([]);
+    }
+  }
+
+  /* ---- iso-dissimilarity guides: where one fixed dissimilarity is drawn ---- */
+  if(P.show.iso){
+    ctx.setLineDash([4,3]); ctx.lineWidth=1;
+    for(const r0 of [0.25,0.5,0.75]){
+      ctx.strokeStyle="rgba(46,125,116,"+(r0===0.5?"0.75":"0.42")+")";
+      for(const sg of [-1,1]){
+        const pts=[];
+        for(let a=0;a<=P.nlayer;a+=0.5){ const hh=hOf(a), rr=layerR(dispS(r0),hh);
+          pts.push([X(sg*rr),Y(Math.max(0,hh*simW(rr)))]); }
+        poly(ctx,pts,false); ctx.stroke();
+      }
+    }
+    ctx.setLineDash([]);
+    ctx.fillStyle="rgba(46,125,116,0.9)"; ctx.font="italic 9.5px var(--serif,Georgia)";
+    for(const r0 of [0.25,0.5,0.75]){ const hh=hOf(0), rr=layerR(dispS(r0),hh);
+      ctx.fillText("ρ="+r0,X(rr)+4,Y(Math.max(0,hh*simW(rr)))-3); }
+  }
+
+  /* ---- trajectories ---- */
+  for(const fr of frames){
+    const col=fr.t.color, St=fr.St;
+    const pt=(o)=>[X(o.sx),Y(o.y)];
+    for(let k=0;k<St.length-1;k++){
+      const a=St[k],b=St[k+1], acc=Math.min(a.m,b.m)>0.5, gp=Math.abs(a.ord-b.ord)>1.5;
+      if(!acc&&!P.show.inacc) continue;
+      const pa=pt(a),pb=pt(b);
+      ctx.beginPath(); ctx.moveTo(pa[0],pa[1]); ctx.lineTo(pb[0],pb[1]);
+      if(acc&&!gp){ ctx.strokeStyle=col; ctx.globalAlpha=1; ctx.lineWidth=2.6; ctx.setLineDash([]); }
+      else { ctx.strokeStyle=col; ctx.globalAlpha=0.42; ctx.lineWidth=1.7; ctx.setLineDash([3,4]); }
+      ctx.stroke(); ctx.globalAlpha=1; ctx.setLineDash([]);
+    }
+    for(const o of St){
+      if(o.m<0.05&&!P.show.inacc) continue;
+      const p=pt(o), r=1.9+3.2*Math.pow(o.u,0.5);
+      if(o.m>0.4){ ctx.beginPath(); ctx.arc(p[0],p[1],r+1.2,0,6.284);
+        ctx.fillStyle="rgba(255,255,255,0.9)"; ctx.fill(); }
+      ctx.beginPath(); ctx.arc(p[0],p[1],r,0,6.284);
+      ctx.fillStyle=col; ctx.globalAlpha=0.22+0.78*o.m; ctx.fill(); ctx.globalAlpha=1;
+      hit2d.push({x:p[0],y:p[1],r:Math.max(r,5),fr,o});
+    }
+    if(P.show.tags&&frames.length<2){
+      ctx.font="italic 10.5px "+FSER; let lastY=-999;
+      for(const o of St){
+        if(!o.tag) continue; const p=pt(o);
+        if(Math.abs(p[1]-lastY)<17) continue; lastY=p[1];
+        const toRight=p[0]<=cxp;
+        ctx.fillStyle="rgba(22,24,26,0.5)"; ctx.textAlign=toRight?"left":"right";
+        ctx.fillText(o.tag,p[0]+(toRight?11:-11),p[1]+3.5); ctx.textAlign="left";
+      }
+    }
+    // Drawn only for a bridge, and only between two states that are both
+    // inside the horizon. There is nothing to point at outside it.
+    if(P.show.bridge&&fr.m.regime==="bridged"&&fr.m.tState&&fr.m.tState.m>=0.5){
+      const o=fr.m.tState, n=St[0], p1=pt(o), p2=pt(n);
+      ctx.setLineDash([4.5,3.5]); ctx.strokeStyle=TDC; ctx.lineWidth=1.9;
+      ctx.beginPath(); ctx.moveTo(p1[0],p1[1]); ctx.lineTo(p2[0],p2[1]); ctx.stroke(); ctx.setLineDash([]);
+      const ang=Math.atan2(p2[1]-p1[1],p2[0]-p1[0]);
+      ctx.fillStyle=TDC;
+      arrowHead(ctx,p2[0],p2[1],ang,6); arrowHead(ctx,p1[0],p1[1],ang+Math.PI,6);
+      const cap="subjective bridge";
+      ctx.font="italic 10px "+FSER;
+      const tw=ctx.measureText(cap).width;
+      const mx0=(p1[0]+p2[0])/2, my0=(p1[1]+p2[1])/2;
+      const side=mx0>cxp?-1:1;
+      const lx=mx0+side*(tw/2+12), ly=my0;
+      ctx.fillStyle="rgba(255,255,255,0.88)";
+      ctx.beginPath(); ctx.roundRect(lx-tw/2-4,ly-8,tw+8,14,3); ctx.fill();
+      ctx.fillStyle=TDC;
+      ctx.textAlign="center"; ctx.fillText(cap,lx,ly+2.5); ctx.textAlign="left";
+    }
+    const n=St[0];
+    if(n){ const p=pt(n);
+      ctx.beginPath(); ctx.arc(p[0],p[1],6.5,0,6.284); ctx.strokeStyle=col; ctx.lineWidth=1.4; ctx.stroke();
+      ctx.fillStyle=col; ctx.font="600 13px "+FSER;
+      ctx.fillText(frames.length>1?fr.t.label:"now",p[0]+10,p[1]-6+frames.indexOf(fr)*15); }
+    if(S.sel&&S.sel.fr.t.id===fr.t.id){ const p=pt(S.sel.o);
+      ctx.beginPath(); ctx.arc(p[0],p[1],8,0,6.284); ctx.strokeStyle=INK; ctx.lineWidth=1.1; ctx.setLineDash([2,2.5]); ctx.stroke(); ctx.setLineDash([]); }
+  }
+
+  /* ---- axes ---- */
+  ctx.strokeStyle=INK; ctx.fillStyle=INK; ctx.lineWidth=1.1;
+  const ay=baseY+15;
+  ctx.beginPath(); ctx.moveTo(X(-1),ay); ctx.lineTo(X(-0.045),ay); ctx.moveTo(X(0.045),ay); ctx.lineTo(X(1),ay); ctx.stroke();
+  arrowHead(ctx,X(-1),ay,Math.PI,6); arrowHead(ctx,X(1),ay,0,6);
+  ctx.font="600 13.5px "+FSER; ctx.fillStyle="rgba(16,18,20,0.95)";
+  ctx.textAlign="center"; ctx.fillText(P.proj==="radial"?"dissimilarity to the present state":"position across the layer ("+(P.proj==="area"?"equal area":"equal arc length")+")",cxp,ay+18); ctx.textAlign="left";
+  ctx.save(); ctx.translate(14,baseY-domeH*0.5); ctx.rotate(-Math.PI/2);
+  ctx.textAlign="center"; ctx.fillText("successive states",0,0); ctx.restore(); ctx.textAlign="left";
+  ctx.strokeStyle="rgba(45,48,52,0.8)"; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(21,baseY); ctx.lineTo(21,baseY-domeH-8); ctx.stroke();
+  ctx.fillStyle="rgba(22,24,26,0.88)"; arrowHead(ctx,21,baseY-domeH-8,-Math.PI/2,6);
+
+  /* ---- distributions ---- */
+  if(showD){
+    const dy=distTop, dh=Math.min(distH+72,h-dy-14);
+    const laneH=dh/(1+frames.length);
+    const dens=frames.map(densities);
+    const lifeMax=Math.max(...dens.map(d=>d.lifeRef),1e-9);
+    const curve=(arr,max,y0,hh)=>{const p=[];for(let k=0;k<arr.length;k++){const x=-1+2*k/(arr.length-1);p.push([X(x),y0+hh-Math.min(1,arr[k]/max)*hh*0.92]);}return p;};
+    // lifetime
+    let p=curve(dens[0].life,lifeMax,dy,laneH*0.88);
+    ctx.beginPath(); p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));
+    ctx.lineTo(X(1),dy+laneH*0.88); ctx.lineTo(X(-1),dy+laneH*0.88); ctx.closePath();
+    ctx.fillStyle="rgba(108,114,120,0.55)"; ctx.fill();
+    ctx.fillStyle="rgba(22,24,26,0.85)"; ctx.font="13.5px "+FSER;
+    ctx.fillText("lifetime trajectory",X(-1),dy+laneH*0.88+13);
+    // per trajectory: recent (outline) vs accessible (filled)
+    frames.forEach((fr,fi)=>{
+      const d=dens[fi], mx=Math.max(d.ref,1e-9);
+      const y0=dy+laneH*(fi+1)+4, hh=laneH*0.78;
+      const pr=curve(d.rec,mx,y0,hh), pa=curve(d.acc,mx,y0,hh);
+      ctx.beginPath(); pr.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));
+      ctx.lineTo(X(1),y0+hh); ctx.lineTo(X(-1),y0+hh); ctx.closePath();
+      ctx.fillStyle="rgba(255,255,255,0.9)"; ctx.fill();
+      ctx.strokeStyle="rgba(45,48,52,0.55)"; ctx.lineWidth=0.9;
+      poly(ctx,pr,false); ctx.stroke();
+      ctx.beginPath(); pa.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));
+      ctx.lineTo(X(1),y0+hh); ctx.lineTo(X(-1),y0+hh); ctx.closePath();
+      ctx.fillStyle=fr.t.color+"55"; ctx.fill();
+      ctx.strokeStyle=fr.t.color; ctx.lineWidth=1.1; poly(ctx,pa,false); ctx.stroke();
+      ctx.fillStyle="rgba(22,24,26,0.85)"; ctx.font="13.5px "+FSER;
+      const rl="recent trajectory";
+      ctx.fillText(rl,X(-1),y0+hh+13);
+      ctx.fillStyle=fr.t.color;
+      ctx.fillText("/ accessible trajectory",X(-1)+ctx.measureText(rl).width+7,y0+hh+13);
+    });
+  }
+}
+
+/* ======================  INSET: re-centred state-space  ================= */
+let insetGeom=null;
+function renderInset(frames){
+  const cv=document.getElementById("inset"); const {ctx,w,h}=mkCanvas(cv);
+  const R=Math.max(26,Math.min(w,h)*0.5-20), cx=w/2, cy=h*0.5-2; insetGeom={cx,cy,R};
+  const f0=frames[0], nowZ=f0.nowZ, map=(z)=>P.recentre?recentre(z,nowZ):z;
+  const X=(z)=>[cx+z.x*R, cy+z.y*R];
+  ctx.beginPath(); ctx.arc(cx,cy,R,0,6.284); ctx.fillStyle="#fafbfc"; ctx.fill();
+  ctx.strokeStyle=LINE+"0.45)"; ctx.lineWidth=1; ctx.stroke();
+  for(const hr of [0.5,1,1.5,2,2.5,3.2]){
+    const rr=Math.tanh(hr/2); ctx.beginPath();
+    for(let i=0;i<=80;i++){ const q=X(map(cpolar(rr,2*Math.PI*i/80))); i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]); }
+    ctx.closePath(); ctx.strokeStyle=LINE+"0.13)"; ctx.lineWidth=0.7; ctx.stroke();
+  }
+  // horizon reach at now and at the deepest layer
+  ctx.setLineDash([4.5,3]);
+  for(const [rr,al] of [[dispS(wCone(uOf(0))),"0.72"],[dispS(wCone(uOf(P.nlayer))),"0.52"]]){
+    ctx.beginPath(); ctx.arc(cx,cy,rr*R,0,6.284); ctx.strokeStyle="rgba(88,95,102,"+al+")"; ctx.lineWidth=1.5; ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  // section plane
+  ctx.beginPath(); ctx.moveTo(cx-R*Math.cos(P.section),cy-R*Math.sin(P.section));
+  ctx.lineTo(cx+R*Math.cos(P.section),cy+R*Math.sin(P.section));
+  ctx.strokeStyle="rgba(45,48,52,0.14)"; ctx.lineWidth=1; ctx.stroke();
+  for(const fr of frames){
+    for(let k=0;k<fr.St.length-1;k++){
+      const a=fr.St[k], c2=fr.St[k+1], p=X(a.z), q2=X(c2.z);
+      ctx.beginPath(); ctx.moveTo(p[0],p[1]); ctx.lineTo(q2[0],q2[1]);
+      ctx.strokeStyle=fr.t.color; ctx.globalAlpha=0.05+0.80*Math.pow(a.u,0.8);
+      ctx.lineWidth=0.7+1.2*Math.pow(a.u,0.6); ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+    for(const o of fr.St){ const q=X(o.z);
+      ctx.beginPath(); ctx.arc(q[0],q[1],1.5+2.5*Math.pow(o.u,0.6),0,6.284);
+      ctx.fillStyle=fr.t.color; ctx.globalAlpha=0.18+0.82*o.m; ctx.fill(); ctx.globalAlpha=1; }
+  }
+  const b=X(map(C(0,0)));
+  ctx.strokeStyle="rgba(45,48,52,0.65)"; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.arc(b[0],b[1],3.6,0,6.284); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(b[0]-6,b[1]); ctx.lineTo(b[0]+6,b[1]); ctx.moveTo(b[0],b[1]-6); ctx.lineTo(b[0],b[1]+6); ctx.stroke();
+  ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(cx,cy,2.6,0,6.284); ctx.fill();
+}
+
+/* ======================  SIGNATURE CHART  =============================== */
+function renderSig(){
+  const cv=document.getElementById("sig"); const {ctx,w,h}=mkCanvas(cv);
+  const H=S.history; if(H.length<2){ ctx.fillStyle="#b7bdc3"; ctx.font="10.5px var(--sans,sans-serif)";
+    ctx.fillText("advance the vantage to record the signature",8,h/2); return; }
+  const n0=H[0].n, n1=H[H.length-1].n||n0+1, span=Math.max(1,n1-n0);
+  const px=(d)=>6+(d.n-n0)/span*(w-12), py=(v)=>h-6-Math.max(0,Math.min(1,v))*(h-14);
+  ctx.strokeStyle="#eceef0"; ctx.lineWidth=1;
+  for(let i=0;i<=2;i++){ const y=6+i*(h-12)/2; ctx.beginPath(); ctx.moveTo(6,y); ctx.lineTo(w-6,y); ctx.stroke(); }
+  // Each series is scaled to its own range over the run, otherwise distance and
+  // duration sit flat along the bottom and only presence is legible.
+  const raw=[["#b97d77",d=>d.presence],["#c7a660",d=>d.het],
+             ["#658fa7",d=>d.ratio],["#7f978c",d=>d.td]];
+  const series=raw.map(([col,g])=>{
+    let lo=Infinity,hi=-Infinity;
+    for(const d of H){ const v=g(d); if(!isFinite(v)) continue; if(v<lo)lo=v; if(v>hi)hi=v; }
+    if(!isFinite(lo)){ lo=0; hi=1; }
+    const pad=Math.max((hi-lo)*0.14,1e-4); lo-=pad; hi+=pad;
+    return [col,(d)=>{ const v=g(d); return isFinite(v)?(v-lo)/(hi-lo):1; }];
+  });
+  for(const [col,f] of series){
+    ctx.beginPath(); H.forEach((d,i)=>{const x=px(d),y=py(f(d)); i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+    ctx.strokeStyle=col; ctx.lineWidth=1.5; ctx.stroke();
+    const last=H[H.length-1]; ctx.beginPath(); ctx.arc(px(last),py(f(last)),2.2,0,6.284); ctx.fillStyle=col; ctx.fill();
+  }
+}
+</script>
+<script>
+"use strict";
+/* ============================  UI + APP  ================================ */
+const $=(id)=>document.getElementById(id);
+const DIMS=[
+ {k:"dur", nm:"Subjective duration",
+  sub:"how long the interval feels — the total length of the accessible trajectory",
+  frm:"Σ mᵢmⱼ·wᵢ·d(sᵢ,sⱼ)", col:"#3f7391",
+  val:m=>m.dur, fmt:m=>m.dur.toFixed(2), bar:m=>Math.min(1,m.ratio),
+  extra:m=>"horizon retains "+(100*m.ratio).toFixed(0)+"% · objective "+m.objDur.toFixed(1)},
+ {k:"td", nm:"Temporal distance",
+  sub:"how far away the oldest moment still inside the horizon feels — the cheapest route back to it, per layer, against what one ordinary step costs",
+  frm:"min over routes: walk the stream, or cross a resemblance", col:"#5f7d6f",
+  val:m=>m.td, fmt:m=>m.td.toFixed(2), bar:m=>Math.min(1,m.td/1.5),
+  extra:m=>m.regime==="bridged"
+      ?("bridged to a moment "+Math.round(m.anchorAge)+" layers back"+(m.walkable?", cutting "+Math.round(100*m.save)+"% off the walk":", with no walkable route between")
+       )
+      :("walking the stream to the oldest accessible moment, "+Math.round(m.anchorAge)+" layers back")},
+ {k:"presence", nm:"Self-presence",
+  sub:"how real I feel — the distributional mass of accessible past experience",
+  frm:"Σ mᵢ·wᵢ ⁄ Σ uᵢ", col:"#a85d55",
+  val:m=>m.presence, fmt:m=>(100*m.presence).toFixed(0)+"%", bar:m=>m.presence,
+  extra:m=>m.presence>0.6?"continuous record":m.presence>0.25?"thinning record":"near-nowness"},
+ {k:"het", nm:"Self-heterogeneity",
+  sub:"how coherent or heterogeneous one feels — the distributional shape of accessible past experience",
+  frm:"(Σw)² ⁄ ΣΣ wᵢwⱼ·K(dᵢⱼ)", col:"#b99038",
+  val:m=>m.het, fmt:m=>m.het.toFixed(2), bar:m=>Math.max(0,Math.min(1,(m.het-1)/1.7)),
+  extra:m=>m.het<1.35?"coalescing around one position":m.het<2.1?"interlinked clusters":"distinctive versions of me"}
+];
+
+function buildReadouts(){
+  $("ro_wrap").innerHTML=DIMS.map(d=>`
+   <div class="ro" data-k="${d.k}">
+     <div class="hd"><span class="nm">${d.nm}</span><span class="val" id="val_${d.k}">—</span></div>
+     <div class="sub">${d.sub}</div>
+     ${d.k==="td"?'<div class="bridgetag"><i></i><span>subjective bridge</span></div>':""}
+     <div class="bar"><i id="bar_${d.k}" style="background:${d.col};width:0%"></i></div>
+     <div class="frm"><span class="tag">${d.frm}</span><span id="ext_${d.k}"></span></div>
+     <div class="frm" id="multi_${d.k}" style="margin-top:3px"></div>
+   </div>`).join("");
+}
+function paintReadouts(frames){
+  for(const d of DIMS){
+    const m=frames[0].m;
+    $("val_"+d.k).textContent=d.fmt(m); $("val_"+d.k).style.color=d.col;
+    $("bar_"+d.k).style.width=(100*d.bar(m)).toFixed(1)+"%";
+    $("ext_"+d.k).innerHTML=" "+d.extra(m);
+    if(d.k==="td"){ const bt=document.querySelector('.ro[data-k="td"] .bridgetag'); if(bt) bt.classList.toggle("on",m.regime==="bridged"); }
+    $("multi_"+d.k).innerHTML = frames.length<2?"" :
+      frames.map(f=>`<span style="color:${f.t.color}">■</span> ${f.t.label}: <b>${d.fmt(f.m)}</b>`).join(" &nbsp; ");
+  }
+  if(S.sel){
+    const o=S.sel.o;
+    $("ext_td").innerHTML=` selected: ${isFinite(o.td)?o.td.toFixed(2):"—"} · ${Math.round(o.age)} back · ρ ${o.dNow.toFixed(2)} · ${o.m>0.5?(o.hopped?"reached by a shortcut":"reached along the stream"):"beyond the horizon"}`;
+  }
+  const f=frames[0];
+  const d0=2*Math.atanh(Math.min(cabs(f.nowZ),0.999));
+  $("vantagePill").textContent = P.recentre
+     ? "vantage: "+(d0<0.45?"baseline":"altered, d₀ = "+d0.toFixed(2))
+     : "objective view — baseline coordinates";
+  $("insetnote").innerHTML = `dashed rings: horizon reach at <i>now</i> and at the deepest layer · click to append a state`;
+
+}
+
+/* ---------- history ---------- */
+function record(frames){
+  const m=frames[0].m, n=S.world.nowState;
+  const H=S.history;
+  if(H.length&&H[H.length-1].n===n) H.pop();
+  H.push({n,presence:m.presence,het:m.het,ratio:m.ratio,td:m.td});
+  if(H.length>400) H.shift();
+}
+
+/* ---------- master render ---------- */
+let frames=[];
+function draw(rec){
+  frames=buildFrames();
+  if(rec!==false) record(frames);
+  if(P.view!=="2d") render3D(frames);
+  if(P.view!=="3d") render2D(frames);
+  renderInset(frames); renderSig(); paintReadouts(frames);
+  $("t_pos").textContent="t = "+S.world.nowState;
+  $("hint2d").innerHTML = P.proj==="radial" ? "|x| = dissimilarity to <i>now</i>"
+    : (P.proj==="area"?"equal-area":"equal-arc") + " placement";
+}
+
+/* ---------- scenario ---------- */
+function loadScenario(id,keepParams){
+  const sc=SCENARIOS.find(s=>s.id===id)||SCENARIOS[0];
+  S.scen=sc; S.tp={tlen:5,...sc.td};
+  if(sc.params&&!keepParams) Object.assign(P,sc.params);
+  S.world=prepare(sc,S.tp); S.sel=null; S.history=[];
+  $("story").innerHTML=sc.story||"";
+  $("story").style.display=sc.story?"":"none";
+  const sb=$("scrub"); sb.min=Math.max(2,S.world.maxNow-150); sb.max=S.world.maxNow; sb.value=S.world.nowState;
+  syncInputs(); draw();
+}
+function rebuildTraj(){
+  S.world=prepare(S.scen,S.tp); S.sel=null; S.history=[];
+  const sb=$("scrub"); sb.min=Math.max(2,S.world.maxNow-150); sb.max=S.world.maxNow; sb.value=S.world.nowState;
+  draw();
+}
+
+/* ---------- inputs ---------- */
+const SLIDERS=[["p_lambda","lambda","v_lambda",v=>v.toFixed(1)],["p_wtop","wtop","v_wtop",v=>v.toFixed(2)],
+ ["p_wbot","wbot","v_wbot",v=>v.toFixed(3)],["p_cpow","cpow","v_cpow",v=>v.toFixed(2)],
+ ["p_sigma","sigma","v_sigma",v=>v.toFixed(2)],
+ ["p_dome","domeH","v_dome",v=>v.toFixed(2)],["p_warp","warp","v_warp",v=>v.toFixed(2)],
+ ["p_sdisc","sdisc","v_sdisc",v=>v.toFixed(2)+"×"],["p_bw","bw","v_bw",v=>v.toFixed(3)],["p_elev","elev","v_elev",v=>v.toFixed(0)+"°"],
+ ["p_azim","azim","v_azim",v=>v.toFixed(0)+"°"],["p_zoom","zoom","v_zoom",v=>v.toFixed(2)+"×"]];
+const TSLID=[["p_tvar","var","v_tvar",v=>(+v).toFixed(3)],["p_tpull","pull","v_tpull",v=>(+v).toFixed(2)],
+ ["p_tdist","dist","v_tdist",v=>(+v).toFixed(2)+"×"],["p_tdwell","dwell","v_tdwell",v=>String(Math.round(v))+" states"],
+ ["p_tlen","tlen","v_tlen",v=>String(Math.round(v))+" states"],
+ ["p_tseed","seed","v_tseed",v=>String(Math.round(v))]];
+const CHECKS=[["s_cone","cone"],["s_layers","layers"],["s_floor","floor"],["s_tess","tess"],
+ ["s_shadow","shadow"],["s_inacc","inacc"],["s_bridge","bridge"],["s_iso","iso"],["s_tags","tags"],["s_dist","dist"],["s_future","future"]];
+
+function syncInputs(){
+  for(const [id,key,lab,f] of SLIDERS){ const el=$(id); if(el){ el.value=P[key]; $(lab).textContent=f(+P[key]); } }
+  for(const [id,key] of CHECKS){ const el=$(id); if(el) el.checked=!!P.show[key]; }
+  $("p_proj").value=P.proj; $("p_lstyle").value=P.lstyle; $("p_dynamic").checked=P.dynamic; $("s_recenter").checked=P.recentre; $("p_simw").checked=P.simw;
+  for(const [id,key,lab,f] of TSLID){ const el=$(id); if(el&&S.tp){ el.value=S.tp[key]; $(lab).textContent=f(S.tp[key]); } }
+  $("t_speed").textContent=P.speed.toFixed(2).replace(/\.00$/,"")+"/s";
+  $("p_speed").value=P.speed;
+}
+function wire(){
+  $("scenario").innerHTML=SCENARIOS.map(s=>`<option value="${s.id}">${s.name}</option>`).join("");
+  $("scenario").onchange=e=>loadScenario(e.target.value);
+  for(const [id,key,lab,f] of SLIDERS){
+    const el=$(id); if(!el) continue;
+    el.oninput=()=>{ P[key]=+el.value; $(lab).textContent=f(+el.value);
+      if(key==="azim") P.section=-(+el.value)*Math.PI/180;
+      if(key==="nlayer"){ const sb=$("scrub"); sb.min=Math.max(2,S.world.maxNow-150); }
+      draw(false); };
+  }
+  for(const [id,key] of CHECKS){ const el=$(id); if(el) el.onchange=()=>{ P.show[key]=el.checked?1:0; draw(false); }; }
+  $("p_dynamic").onchange=e=>{P.dynamic=e.target.checked;draw(false);};
+  $("p_simw").onchange=e=>{P.simw=e.target.checked;S.history=[];draw();};
+  $("p_proj").onchange=e=>{P.proj=e.target.value;draw(false);};
+  $("p_lstyle").onchange=e=>{P.lstyle=e.target.value;draw(false);};
+  $("s_recenter").onchange=e=>{P.recentre=e.target.checked;draw(false);};
+  $("p_speed").oninput=e=>{P.speed=+e.target.value;$("t_speed").textContent=P.speed.toFixed(2).replace(/\.00$/,"")+"/s";if(S.playing){togglePlay();togglePlay();}};
+
+  for(const [id,key,lab,f] of TSLID){
+    const el=$(id); if(!el) continue;
+    el.oninput=()=>{ S.tp[key]=+el.value; $(lab).textContent=f(+el.value); rebuildTraj(); };
+  }
+  $("b_tdef").onclick=()=>{ S.tp={tlen:5,...S.scen.td}; syncInputs(); rebuildTraj(); };
+  document.querySelectorAll(".sec>h3").forEach(hh=>hh.onclick=()=>{hh.parentElement.classList.toggle("closed");setTimeout(()=>draw(false),0);});
+  document.querySelectorAll("#viewseg button").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll("#viewseg button").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+    P.view=b.dataset.v;
+    $("views").className=P.view==="both"?"both":"";
+    $("box3d").style.display=P.view==="2d"?"none":""; $("box2d").style.display=P.view==="3d"?"none":"";
+    setTimeout(()=>draw(false),0);
+  });
+  $("b_front").onclick=()=>{P.elev=6;P.azim=0;P.section=0;syncInputs();draw(false);};
+  $("b_iso").onclick=()=>{P.elev=26;P.azim=-24;P.section=24*Math.PI/180;syncInputs();draw(false);};
+  $("b_top").onclick=()=>{P.elev=74;P.azim=0;P.section=0;syncInputs();draw(false);};
+
+  const setNow=(v)=>{ S.world.nowState=Math.max(0,Math.min(S.world.maxNow,v)); $("scrub").value=S.world.nowState; S.sel=null; draw(); };
+  $("b_next").onclick=()=>setNow(S.world.nowState+1);
+  $("b_prev").onclick=()=>setNow(S.world.nowState-1);
+  $("b_first").onclick=()=>{S.history=[];setNow(+$("scrub").min);};
+  $("b_last").onclick=()=>setNow(S.world.maxNow);
+  $("scrub").oninput=e=>setNow(+e.target.value);
+  $("b_play").onclick=togglePlay;
+  window.addEventListener("keydown",e=>{
+    if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT") return;
+    if(e.code==="Space"){e.preventDefault();togglePlay();}
+    if(e.code==="ArrowRight")setNow(S.world.nowState+1);
+    if(e.code==="ArrowLeft")setNow(S.world.nowState-1);
+  });
+
+  /* 3D orbit + picking */
+  const cv=$("c3d"); let drag=null;
+  cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,a:P.azim,el:P.elev,moved:0};cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener("pointermove",e=>{ if(!drag)return;
+    const dx=e.clientX-drag.x, dy=e.clientY-drag.y; drag.moved+=Math.abs(dx)+Math.abs(dy);
+    P.azim=((drag.a+dx*0.4+180)%360+360)%360-180; P.elev=Math.max(-6,Math.min(78,drag.el+dy*0.3));
+    P.section=-P.azim*Math.PI/180; syncInputs(); draw(false); });
+  cv.addEventListener("pointerup",e=>{
+    if(drag&&drag.moved<4){ const r=cv.getBoundingClientRect(); pick(hit3d,e.clientX-r.left,e.clientY-r.top); }
+    drag=null; });
+  cv.addEventListener("wheel",e=>{e.preventDefault();P.zoom=Math.max(0.55,Math.min(2.1,P.zoom*(e.deltaY>0?0.94:1.064)));syncInputs();draw(false);},{passive:false});
+  $("c2d").addEventListener("click",e=>{const r=e.target.getBoundingClientRect();pick(hit2d,e.clientX-r.left,e.clientY-r.top);});
+
+  /* inset: append a state */
+  $("inset").addEventListener("click",e=>{
+    if(!insetGeom)return; const r=e.target.getBoundingClientRect();
+    const x=(e.clientX-r.left-insetGeom.cx)/insetGeom.R, y=(e.clientY-r.top-insetGeom.cy)/insetGeom.R;
+    if(Math.hypot(x,y)>0.99) return;
+    const local=clampDisc(C(x,y),0.97);
+    const fr=frames[0];
+    const z=P.recentre?mobAdd(fr.nowZ,local):local;
+    appendState(fr.t,z);
+    for(const t of S.world.traj) if(t!==fr.t) appendState(t,t.states[Math.min(S.world.nowState,t.maxState)].z);
+    S.world.maxNow=Math.min(...S.world.traj.map(x=>x.maxState));
+    S.world.nowState=S.world.maxNow;
+    const sb=$("scrub"); sb.max=S.world.maxNow; sb.min=Math.max(2,S.world.maxNow-150); sb.value=S.world.nowState;
+    draw();
+  });
+
+  new ResizeObserver(()=>draw(false)).observe($("stage"));
+  new ResizeObserver(()=>draw(false)).observe(document.querySelector("aside.right"));
+}
+function pick(list,x,y){
+  let best=null,bd=1e9;
+  for(const hcand of list){ const d=Math.hypot(hcand.x-x,hcand.y-y); if(d<hcand.r+5&&d<bd){bd=d;best=hcand;} }
+  S.sel=best; draw(false);
+}
+function appendState(t,z){
+  const ordNow=S.world.nowState;
+  t.slots=t.slots.filter(s=>s.ord<=ordNow+1e-9);
+  t.slots.push({kind:"state",z,ord:ordNow+1});
+  t.states=t.slots.filter(s=>s.kind==="state");
+  t.maxState=t.states.length-1;
+}
+let timer=null;
+function togglePlay(){
+  S.playing=!S.playing; $("b_play").textContent=S.playing?"❚❚":"▶";
+  if(timer) clearInterval(timer);
+  if(S.playing) timer=setInterval(()=>{
+    if(S.world.nowState>=S.world.maxNow){ togglePlay(); return; }
+    S.world.nowState++; $("scrub").value=S.world.nowState; S.sel=null; draw();
+  }, 1000/P.speed);
+}
+$("b_help").onclick=()=>$("help").classList.add("on");
+$("helpclose").onclick=()=>$("help").classList.remove("on");
+$("help").onclick=e=>{ if(e.target.id==="help") $("help").classList.remove("on"); };
+window.addEventListener("keydown",e=>{ if(e.key==="Escape") $("help").classList.remove("on"); });
+buildReadouts(); wire(); $("scenario").value=SCENARIOS[0].id; loadScenario(SCENARIOS[0].id);
+window.addEventListener("resize",()=>draw(false));
+</script>
+</body>
+</html>

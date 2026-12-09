@@ -9,11 +9,12 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .navbar { border-bottom: 1px solid var(--pm-rule); }
 .navbar-title { font-family: "Sitka Banner", "Sitka Text", "Source Serif 4", Georgia, serif; font-weight: 400; font-size: 1.3rem; }
 .lead-muted { color: var(--pm-muted); }
+.navbar .navbar-nav.me-auto .nav-link { font-size: 1.5rem; }
 .navbar .bi-house::before {
-  content: ""; display: inline-block; width: 1.55rem; height: 1.55rem; vertical-align: -0.4em;
-  background: url(../assets/brain-light.svg) center / contain no-repeat;
+  content: ""; display: inline-block; width: 2.4rem; height: 2.4rem; vertical-align: -0.55em;
+  background: url(../assets/brain-light.png) center / contain no-repeat;
 }
-body.quarto-dark .navbar .bi-house::before { background-image: url(../assets/brain-dark.svg); }
+body.quarto-dark .navbar .bi-house::before { background-image: url(../assets/brain-dark.png); }
 
 /* ---------- home ---------- */
 .hero { display: flex; gap: 2rem; align-items: center; margin: 1.5rem 0 2.25rem; }
