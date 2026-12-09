@@ -9,6 +9,13 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .navbar { border-bottom: 1px solid var(--pm-rule); }
 .navbar-title { font-family: "Sitka Banner", "Sitka Text", "Source Serif 4", Georgia, serif; font-weight: 400; font-size: 1.3rem; }
 .lead-muted { color: var(--pm-muted); }
+.navbar .bi-house::before {
+  content: ""; display: inline-block; width: 1.5rem; height: 1.5rem; vertical-align: -0.38em;
+  background: url(../assets/home-light.svg) center / contain no-repeat;
+  transition: transform .5s ease;
+}
+body.quarto-dark .navbar .bi-house::before { background-image: url(../assets/home-dark.svg); }
+.navbar .nav-link:hover .bi-house::before { transform: rotate(-30deg); }
 
 /* ---------- home ---------- */
 .hero { display: flex; gap: 2rem; align-items: center; margin: 1.5rem 0 2.25rem; }
@@ -60,7 +67,6 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .talk-title { font-weight: 600; }
 .talk strong { font-weight: 600; }
 .talk em { color: var(--pm-muted); }
-.talk-kind { color: var(--pm-muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; }
 @media (max-width: 575px) { .talk { grid-template-columns: 1fr; gap: 0; } }
 
 /* ---------- projects & lists ---------- */

@@ -6,6 +6,8 @@ project:
     - publications.qmd
     - projects.qmd
     - code.qmd
+  resources:
+    - assets/
 
 website:
   title: "Paweł Motyka"
