@@ -1,0 +1,30 @@
+---
+title: "Mapping hallucination narratives across drug-related, psychiatric, and neurological conditions"
+pagetitle: "Hallucination narratives (Ayres & Motyka)"
+description: "Interactive 3D map of 4,927 hallucination narratives across drug-related, psychiatric and neurological conditions (Ayres & Motyka)."
+page-layout: full
+aliases:
+  - /narratives/index.html
+---
+
+```{=html}
+<div class="pm-wide">
+<div class="crumbs"><a href="/projects.html">Projects</a> / <a href="/projects/altered-states/">Mapping the space of altered states</a> / Hallucination narratives</div>
+<h1 class="pm-h1">Mapping hallucination narratives across drug-related, psychiatric, and neurological conditions</h1>
+<p class="byline">Colin Ayres, <strong>Paweł Motyka</strong></p>
+<div class="row-links">
+  <a class="badge-link" href="/assets/projects/ayres-motyka-hallucination-narratives-manuscript.pdf">Working manuscript (PDF)</a>
+  <a class="badge-link" href="https://chayre.github.io/Hallucination-Narratives-Supplement/">Open 3D map in full screen</a>
+</div>
+
+<figure class="fig">
+  <iframe class="embed-frame" src="https://chayre.github.io/Hallucination-Narratives-Supplement/" title="Narrative-level phenomenology map in three dimensions" loading="lazy"></iframe>
+  <figcaption class="fig-cap">Interactive supplement: drag to rotate, click a point to display its reconstructed narrative, double-click a condition in the legend to isolate its broad category.</figcaption>
+</figure>
+
+<div class="label">Abstract</div>
+<div class="abstract">
+<p>Hallucinations and related perceptual disturbances occur across diverse conditions, yet systematic comparisons of how these experiences are described remain limited. This exploratory study used a natural language processing framework to compare 4,927 Reddit hallucination narratives across 26 conditions grouped into three broad etiological categories: drug-related, psychiatric, and neurological. Following automated selection of experiential content and masking of contextual terms, the reconstructed narratives were examined using three complementary approaches. Narrative embeddings mapped overall semantic organisation and similarity, clause-level modality codes quantified the prevalence of different types of reported experiences, and bottom-up topic modelling identified recurring themes. Embedding-based analyses revealed extensive overlap among the three categories in semantic space, with category membership accounting for only 3.5% of the variation in narrative embeddings. Although the categories did not form clearly separated groups, differences distributed across the embeddings allowed a supervised classifier to predict category membership with 76.2% accuracy. Within this semantic space, some of the most similar pairs of conditions were pharmacologically or clinically related, whereas others crossed broad category boundaries. Modality prevalence differed across categories: visual experiences were more common in drug-related and neurological narratives than in psychiatric narratives, whereas auditory experiences were most common in the psychiatric category. Topic modelling revealed recurring themes involving voices and speech, faces, paralysis, and dreamlike experiences, all of which occurred across the three categories but varied in relative prominence. An exploratory comparison with literature-derived biological metadata further revealed an association between narrative similarity and overlap in implicated brain regions and networks. Control analyses showed that the selected narratives were clearly distinguishable from unrelated Reddit content and that the principal findings remained similar under broader inclusion criteria. The study demonstrates the potential of large-scale narrative analysis to map shared and distinctive patterns in reported hallucination experiences and explore how narrative similarity relates to biological characteristics across conditions.</p>
+</div>
+</div>
+```

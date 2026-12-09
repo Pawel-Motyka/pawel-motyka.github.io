@@ -1,0 +1,40 @@
+---
+title: "Inducing altered states with simulated hallucinations in VR"
+pagetitle: "Simulated hallucinations in VR"
+page-layout: full
+---
+
+```{=html}
+<div class="pm-wide">
+<div class="crumbs"><a href="/projects.html">Projects</a> / Project 2</div>
+<h1 class="pm-h1">Inducing altered states with simulated hallucinations in VR</h1>
+<p class="paper-title" style="font-size:1.12rem">Subjective and physiological effects of parametrically varied simulated hallucinations in virtual reality</p>
+<p class="byline"><strong>Paweł Motyka</strong>, Michał Gacka, Barbara Solak, Colin Ayres, Grzegorz Pochwatko, Keisuke Suzuki</p>
+<div class="row-links">
+  <span class="badge-link muted">Working manuscript</span>
+</div>
+
+<div class="label">Abstract</div>
+<div class="abstract">
+<p>Exposure to unusual sensory conditions can drive broad-scale changes in subjective experience. Although this has been studied mainly with intense rhythmic or unstructured visual stimulation, advances in machine learning and immersive technologies allow creation of highly complex, naturalistic alterations in visual phenomenology. We present new developments of the Hallucination Machine featuring (a) stereoscopic stimulation, (b) hallucinations varied in strength and qualitative type (Deep-Dream vs. Style-Transfer), and (c) real-time, gaze-contingent propagation of hallucinatory content. Across a series of exploratory VR studies, we assessed the effects of these manipulations on subjective experience and peripheral physiology, including cardiac and oculomotor activity. As the primary focus, we assessed experiential changes using a questionnaire targeting high-level, non-sensory experience, complemented by free-form descriptions analyzed using Topic Modeling approach. We observed distinctive, intensity-scaled effects of visual alterations, with a modest advantage for psychedelic-like Deep-Dream hallucinations over artistic-style Style-Transfer transformations in eliciting reports of altered experience. Experience themes ranged from surreality and awe through calm neutrality to sensory overload. We found positive associations between pupil size and altered-state ratings, as well as fewer saccades and greater vergence in response to hallucinations, but we did not observe increases in cardiac entropy – a proposed physiological marker of psychedelic states. By combining immersive, parametrically controlled hallucinations with NLP-based analysis of experience, this work contributes to the study of non-pharmacologically induced altered states and highlights new directions for computational phenomenology.</p>
+</div>
+
+<div class="label">Simulated hallucinations</div>
+<div class="stack-yt">
+  <div>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/ehpLSjLYLng?rel=0" title="Simulated hallucinations in VR – video 1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="yt-link"><a href="https://www.youtube.com/watch?v=ehpLSjLYLng">Watch on YouTube ↗</a></div>
+  </div>
+  <div>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/-LDy0DwY7QE?rel=0" title="Simulated hallucinations in VR – video 2" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="yt-link"><a href="https://www.youtube.com/watch?v=-LDy0DwY7QE">Watch on YouTube ↗</a></div>
+  </div>
+</div>
+
+<div class="label">Altered-state ratings</div>
+<figure class="fig" style="max-width:760px">
+  <img class="plot" src="/assets/projects/hall-radar.webp" alt="Radar plots of altered-state questionnaire ratings">
+  <figcaption class="fig-cap">Mean ratings of altered-state questionnaire items across experimental conditions and studies.</figcaption>
+</figure>
+</div>
+```

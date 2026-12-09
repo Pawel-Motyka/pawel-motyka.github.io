@@ -1,0 +1,67 @@
+---
+title: "Sensorimotor influences on visual awareness"
+pagetitle: "Sensorimotor influences on visual awareness"
+page-layout: full
+---
+
+```{=html}
+<div class="pm-wide">
+<div class="crumbs"><a href="/projects.html">Projects</a> / Project 3</div>
+<h1 class="pm-h1">Sensorimotor influences on visual awareness</h1>
+
+<section class="paper">
+  <h2 class="paper-title">Investigating the role of sensorimotor spatial dependencies in shaping conscious access to virtual 3D objects</h2>
+  <div class="paper-meta"><strong>Motyka, P.</strong>, Schwartzman, D. J., Seth, A. K., &amp; Suzuki, K.</div>
+  <div class="paper-venue">Consciousness and Cognition, 2025</div>
+  <div class="row-links">
+    <a class="badge-link" href="https://doi.org/10.1016/j.concog.2025.103934">DOI</a>
+    <a class="badge-link" href="https://doi.org/10.1101/2024.12.30.630721">Preprint</a>
+    <a class="badge-link" href="https://github.com/Pawel-Motyka/SMCVR">Code &amp; data</a>
+  </div>
+  <div class="media-grid c2">
+    <div class="span2"><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/6P2OM2tQvFw?rel=0" title="Sensorimotor dependencies procedure – video 1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="yt-link"><a href="https://www.youtube.com/watch?v=6P2OM2tQvFw">Watch on YouTube ↗</a></div></div>
+    <div><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/uZ0kcg1nnXM?rel=0" title="Sensorimotor dependencies procedure – video 2" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="yt-link"><a href="https://www.youtube.com/watch?v=uZ0kcg1nnXM">Watch on YouTube ↗</a></div></div>
+    <div><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/3J_F7_Cw4jA?rel=0" title="Sensorimotor dependencies procedure – video 3" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="yt-link"><a href="https://www.youtube.com/watch?v=3J_F7_Cw4jA">Watch on YouTube ↗</a></div></div>
+  </div>
+  <div class="label">Abstract</div>
+  <div class="abstract">
+  <p>According to sensorimotor accounts of perceptual experience, subjective presence/veridicality of objects builds up gradually as one learns how changes in sensory inputs depend on bodily movements. To investigate how sensorimotor interactions shape visual experience, we designed a virtual reality-based setup allowing us to manipulate the complexity of visuomotor spatial dependencies governing interactions with unfamiliar 3D objects. Across two goal-oriented tasks, participants had to learn to manually control fully visible objects to reach or follow visually cued rotations. In different conditions, virtual objects moved in congruent, opposite, novel (orthogonal), or random directions in response to manual movements. This procedure allowed the assessment of sensorimotor performance and enabled us to associate distinct objects with different coupling rules. The two sensorimotor control tasks occurred alternately with the continuous flash suppression (CFS) task, during which stationary objects underwent perceptual suppression. We hypothesised that virtual objects whose motion was experienced as depending on actions in a lawful, and thus encodable, manner (i.e., according to a congruent, opposite, or novel – but not random – dependency) would be detected faster than objects moving randomly in response to actions (for which there is no world-related statistical structure to learn). We first found that performance in the sensorimotor tasks consistently decreased along with the difficulty of the conditions (i.e., congruent &gt; opposite &gt; novel &gt; random). However, the pre-registered analysis yielded no significant differences in CFS breakthrough times of objects manipulated under different coupling rules. An exploratory analysis assessing whether the acquisition of ‘sensorimotor mastery’ was associated with reduced detection times also showed no significant effects.</p>
+  <p>Our finding of no difference in the perception of stimuli moving in line with and opposite to lifelong expectations concurs with previous results in this field. We expected this based on the assumption that both congruent and opposite dependencies may be relatively easy to learn. Indeed, the sensorimotor tasks indicated good performance in both these conditions, contrasting with the low performance in the other conditions. Nevertheless, our hypothesis of slower conscious access to randomly responding objects was not confirmed, suggesting the ineffectiveness of sensorimotor spatial manipulations in interocular suppression paradigms. Notably, in all conditions, object movement remained tightly coupled (i.e., contingent) to the participant’s actions, and such stimuli have already been shown to break suppression faster than uncoupled/prerecorded visual inputs (Suzuki et al., 2019). Thus, one possible explanation of our results is that mere sensorimotor contingency may be a sufficiently salient factor to override any influences related to the identifiability of specific spatial dependencies.</p>
+  </div>
+</section>
+
+<section class="paper">
+  <h2 class="paper-title">Perceptual awareness of optic flows paced optimally and non-optimally to walking speed</h2>
+  <div class="paper-meta"><strong>Motyka, P.</strong>, Kozłowska, Z., &amp; Litwin, P.</div>
+  <div class="paper-venue">Perception, 2021</div>
+  <div class="row-links">
+    <a class="badge-link" href="https://doi.org/10.1177/03010066211034368">DOI</a>
+    <a class="badge-link" href="https://github.com/Pawel-Motyka/OPTVR">Code &amp; data</a>
+  </div>
+  <div class="media-grid" style="grid-template-columns: 1.811fr 1.5fr 1.5fr; align-items: start;">
+    <figure class="fig"><img src="/assets/projects/move-treadmill.webp" alt="Treadmill walking in VR"></figure>
+    <figure class="fig"><video autoplay muted loop playsinline preload="metadata" poster="/assets/projects/move-flow-red-poster.jpg"><source src="/assets/projects/move-flow-red.mp4" type="video/mp4"></video></figure>
+    <figure class="fig"><video autoplay muted loop playsinline preload="metadata" poster="/assets/projects/move-flow-green-poster.jpg"><source src="/assets/projects/move-flow-green.mp4" type="video/mp4"></video></figure>
+  </div>
+  <p class="fig-cap" style="margin-top:-.6rem">Treadmill walking in VR and the virtual-tunnel optic flows presented separately to each eye.</p>
+  <div class="label">Abstract</div>
+  <div class="abstract">
+  <p>Previous research suggests that visual processing depends strongly on locomotor activity and is tuned to optic flows consistent with self-motion speed. Here, we used a binocular rivalry paradigm to investigate whether perceptual access to optic flows depends on their optimality in relation to walking velocity. Participants walked at two different speeds on a treadmill while viewing discrepant visualizations of a virtual tunnel in each eye. We hypothesized that visualizations paced appropriately to the walking speeds will be perceived longer than non-optimal (too fast/slow) ones. The presented optic flow speeds were predetermined individually in a task based on matching visual speed to both walking velocities. Additionally, perceptual preference for optimal optic flows was expected to increase with proprioceptive ability to detect threshold-level changes in walking speed. Whereas faster (more familiar) optic flows showed enhanced access to awareness during faster compared to slower walking conditions, for slower visual flows only a non-significant tendency for the analogous effect was observed. These effects were not dependent on individual proprioceptive sensitivity. Our findings concur with the emerging view that the velocity of one’s locomotion is used to calibrate visual perception of self-motion and extend the scope of reported action effects on visual awareness.</p>
+  </div>
+</section>
+
+<section class="paper">
+  <h2 class="paper-title">Forward optic flow is prioritised in visual awareness independently of walking direction</h2>
+  <div class="paper-meta"><strong>Motyka, P.</strong>, Akbal, M., &amp; Litwin, P.</div>
+  <div class="paper-venue">PLoS ONE, 2021</div>
+  <div class="row-links">
+    <a class="badge-link" href="https://doi.org/10.1371/journal.pone.0250905">DOI</a>
+    <a class="badge-link" href="https://github.com/Pawel-Motyka/SMPVR">Code &amp; data</a>
+  </div>
+  <div class="label">Abstract</div>
+  <div class="abstract">
+  <p>When two different images are presented separately to each eye, one experiences smooth transitions between them. Previous studies have shown that exposure to signals from other senses can enhance perceptual awareness of stimulation-congruent images. Surprisingly, despite our ability to infer perceptual consequences from bodily movements, evidence that action can have an analogous influence on visual experience is scarce and mainly limited to local (hand) movements. Here, we investigated whether one’s direction of locomotion affects perceptual awareness of optic flow patterns. Participants walked forwards and backwards on a treadmill while viewing highly-realistic visualisations of self-motion in a virtual environment. We hypothesised that visualisations congruent with walking direction would predominate in visual awareness over incongruent ones, and that this effect would increase with the precision of one’s active proprioception. These predictions were not confirmed: optic flow consistent with forward locomotion was prioritised in visual awareness independently of walking direction and proprioceptive abilities. Our findings suggest the limited role of kinaesthetic-proprioceptive information in disambiguating visually perceived direction of self-motion and indicate that vision might be tuned to the (expanding) optic flow patterns prevalent in everyday life.</p>
+  </div>
+</section>
+</div>
+```

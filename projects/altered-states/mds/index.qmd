@@ -1,0 +1,49 @@
+---
+title: "Mapping the space of altered states of consciousness"
+pagetitle: "MDS map of altered states"
+page-layout: full
+---
+
+```{=html}
+<div class="pm-wide">
+<div class="crumbs"><a href="/projects.html">Projects</a> / <a href="/projects/altered-states/">Mapping the space of altered states</a> / Dissimilarity ratings</div>
+<h1 class="pm-h1">Mapping the space of altered states of consciousness</h1>
+<p class="byline"><strong>Paweł Motyka</strong>, Paweł Orłowski, Michał Gacka</p>
+<div class="row-links">
+  <span class="badge-link muted" title="Link will be added soon">Working manuscript · soon</span>
+  <a class="badge-link" href="https://github.com/Pawel-Motyka/MDS_ASC">Code</a>
+</div>
+
+<figure class="fig narrow">
+  <img class="plot" src="/assets/projects/mds-map2d-legend.webp" alt="Two-dimensional MDS model of altered states">
+  <figcaption class="fig-cap">Two-dimensional MDS model (stress = 0.13). The first axis is interpreted as reality alteration, the second as the inhibition–stimulation spectrum.</figcaption>
+</figure>
+
+<div class="label">Abstract</div>
+<div class="abstract">
+<p>While states of consciousness are increasingly well understood across a spectrum from unconsciousness (e.g., coma or anesthesia) to the waking state, we lack a systematic framework for capturing the qualitative diversity within wakefulness itself. A fundamental challenge seems to lie in identifying the dimensions that can effectively organize the coarse-grained representation of the phenomenal landscape. This preregistered study aimed to develop an empirically grounded mapping of pharmacologically induced altered states using a bottom-up approach. Participants (n = 739) assessed the subjective dissimilarity between pairs of vividly remembered experiences associated with the use of various psychoactive substances. Multidimensional scaling (MDS) was employed to model these dissimilarities as distances in a geometric space. The first axis, interpreted as reality alteration, positioned baseline/ordinary state alongside states evoked by depressants and stimulants at one end, while situating psychedelic- and dissociative-induced states at the other. The second axis covered the inhibition-stimulation spectrum, ranging from states evoked by depressants and opioids to classical stimulants. The MDS was complemented by other multidimensional reduction techniques (UMAP, t-SNE, LE), preserving participant-level information. We propose that such an approach may eventually inform our understanding of the dimensionality and topology underlying the landscape of human-accessible consciousness states.</p>
+</div>
+
+<div class="label">Further models</div>
+<div class="media-grid c2">
+  <figure class="fig">
+    <video class="plot" autoplay muted loop playsinline preload="metadata" poster="/assets/projects/mds-3d-poster.jpg">
+      <source src="/assets/projects/mds-3d.mp4" type="video/mp4">
+    </video>
+    <figcaption class="fig-cap">Three-dimensional MDS model (stress = 0.084).</figcaption>
+  </figure>
+  <figure class="fig">
+    <img class="plot" src="/assets/projects/mds-polar.webp" alt="Polar coordinate model">
+    <figcaption class="fig-cap">Polar coordinate model: qualitative dissimilarity (θ) and dissimilarity to baseline (r).</figcaption>
+  </figure>
+  <figure class="fig">
+    <img class="plot" src="/assets/projects/mds-tsne.webp" alt="t-SNE of individual dissimilarity matrices">
+    <figcaption class="fig-cap">t-SNE of individual dissimilarity matrices (exploratory).</figcaption>
+  </figure>
+  <figure class="fig">
+    <img class="plot" src="/assets/projects/mds-matrix.webp" alt="Number of ratings per pair of states">
+    <figcaption class="fig-cap">Number of ratings for each pair of states.</figcaption>
+  </figure>
+</div>
+</div>
+```

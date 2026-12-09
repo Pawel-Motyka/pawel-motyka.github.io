@@ -1,0 +1,54 @@
+---
+title: "Cardiac influences on somatosensory and visual perception"
+pagetitle: "Cardiac influences on perception"
+page-layout: full
+---
+
+```{=html}
+<div class="pm-wide">
+<div class="crumbs"><a href="/projects.html">Projects</a> / Project 4</div>
+<h1 class="pm-h1">Cardiac influences on somatosensory and visual perception</h1>
+
+<section class="paper">
+  <h2 class="paper-title">No cardiac phase bias for threat-related distance perception under naturalistic conditions in immersive virtual reality</h2>
+  <div class="paper-meta">Klotzsche, F.*, <strong>Motyka, P.</strong>*, Molak, A., Sahula, V., Darmová, B., Byrnes, C., Fajnerová, I., &amp; Gaebler, M.</div>
+  <div class="paper-venue">Royal Society Open Science, 2024 · * shared first authorship</div>
+  <div class="row-links">
+    <a class="badge-link" href="https://doi.org/10.1098/rsos.241072">DOI</a>
+  </div>
+  <div class="media-grid c2" style="align-items:start">
+    <figure class="fig">
+      <video autoplay muted loop playsinline preload="metadata" poster="/assets/projects/cardiac-vr-poster.jpg"><source src="/assets/projects/cardiac-vr.mp4" type="video/mp4"></video>
+      <figcaption class="fig-cap">The VR procedure: after a briefly displayed animal, participants pointed to where they had seen it.</figcaption>
+    </figure>
+    <figure class="fig">
+      <img class="plot" src="/assets/projects/cardiac-vr-procedure.webp" alt="Trial structure and stimuli">
+      <figcaption class="fig-cap">Trial structure, threatening and non-threatening stimuli, and error measures.</figcaption>
+    </figure>
+  </div>
+  <div class="label">Abstract</div>
+  <div class="abstract">
+  <p>Previous studies have found that threatening stimuli are more readily perceived and more intensely experienced when presented during cardiac systole compared with diastole. Also, threatening stimuli are judged as physically closer than neutral ones. In a pre-registered study, we tested these effects and their interaction using a naturalistic (interactive and three-dimensional) experimental design in immersive virtual reality: we briefly displayed threatening and non-threatening animals (four each) at varying distances (1.5–5.5 m) to a group of young, healthy participants (n = 41) while recording their electrocardiograms (ECGs). Participants then pointed to the location where they had seen the animal (approx. 29 000 trials in total). Our pre-registered analyses indicated that perceived distances to both threatening and non-threatening animals did not differ significantly between cardiac phases – with Bayesian analysis supporting the null hypothesis. There was also no evidence for an association between subjective fear and perceived proximity to threatening animals. These results contrast with previous findings that used verbal or declarative distance measures in less naturalistic experimental conditions. Furthermore, our findings suggest that the cardiac phase-related variation in threat processing may not generalize across different paradigms and may be less relevant in naturalistic scenarios than under more abstract experimental conditions.</p>
+  </div>
+</section>
+
+<section class="paper">
+  <h2 class="paper-title">Interactions between cardiac activity and conscious somatosensory perception</h2>
+  <div class="paper-meta"><strong>Motyka, P.</strong>, Grund, M., Forschack, N., Al, E., Villringer, A., &amp; Gaebler, M.</div>
+  <div class="paper-venue">Psychophysiology, 2019</div>
+  <div class="row-links">
+    <a class="badge-link" href="https://doi.org/10.1111/psyp.13424">DOI</a>
+    <a class="badge-link" href="https://doi.org/10.1101/529636">Preprint</a>
+    <a class="badge-link" href="https://github.com/Pawel-Motyka/CCSomato">Code &amp; data</a>
+  </div>
+  <figure class="fig" style="max-width:640px">
+    <img class="plot" src="/assets/projects/cardiac-cycle-results.webp" alt="Hits and misses across the cardiac cycle">
+    <figcaption class="fig-cap">Hits and misses across the cardiac cycle.</figcaption>
+  </figure>
+  <div class="label">Abstract</div>
+  <div class="abstract">
+  <p>Fluctuations in the heart’s activity can modulate the access of external stimuli to consciousness. The link between perceptual awareness and cardiac signals has been investigated mainly in the visual and auditory domain. We here investigated whether the phase of the cardiac cycle and the pre-stimulus heart rate influence conscious somatosensory perception. We also tested how conscious detection of somatosensory stimuli affects the heart rate. Electrocardiograms (ECG) of 33 healthy volunteers were recorded while applying near-threshold electrical pulses at a fixed intensity to the left index finger. Conscious detection was not uniformly distributed across the cardiac cycle but significantly higher in diastole than in systole. We found no evidence that the heart rate before a stimulus influenced its detection but hits (correctly detected somatosensory stimuli) led to a more pronounced cardiac deceleration than misses. Our findings demonstrate interactions between cardiac activity and conscious somatosensory perception, which highlights the importance of internal bodily states for sensory processing beyond the auditory and visual domain.</p>
+  </div>
+</section>
+</div>
+```

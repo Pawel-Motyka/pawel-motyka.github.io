@@ -6,6 +6,7 @@ project:
     - publications.qmd
     - projects.qmd
     - code.qmd
+    - projects/**/*.qmd
   resources:
     - assets/
     - stream_model/
@@ -26,6 +27,16 @@ website:
         text: Publications
       - href: projects.qmd
         text: Projects
+      - href: projects/altered-states/index.qmd
+        text: Altered states
+      - href: projects/vr-hallucinations/index.qmd
+        text: VR hallucinations
+      - href: projects/sensorimotor/index.qmd
+        text: Sensorimotor
+      - href: projects/cardiac/index.qmd
+        text: Cardiac
+      - href: projects/body-ownership/index.qmd
+        text: Body ownership
       - href: code.qmd
         text: Code & data
     right:

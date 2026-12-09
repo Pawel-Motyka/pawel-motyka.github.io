@@ -1,0 +1,48 @@
+---
+title: "Touch and proprioception in body ownership"
+pagetitle: "Touch and proprioception in body ownership"
+page-layout: full
+---
+
+```{=html}
+<div class="pm-wide">
+<div class="crumbs"><a href="/projects.html">Projects</a> / Project 5</div>
+<h1 class="pm-h1">Touch and proprioception in body ownership</h1>
+
+<section class="paper">
+  <h2 class="paper-title">Tactile information counteracts the attenuation of rubber hand illusion attributable to increased visuo-proprioceptive divergence</h2>
+  <div class="paper-meta">Litwin, P., Zybura, B., &amp; <strong>Motyka, P.</strong></div>
+  <div class="paper-venue">PLoS ONE, 2020</div>
+  <div class="row-links">
+    <a class="badge-link" href="https://doi.org/10.1371/journal.pone.0244594">DOI</a>
+    <a class="badge-link" href="https://github.com/Pawel-Motyka/RHI_TD">Code &amp; data</a>
+  </div>
+  <figure class="fig" style="max-width:760px">
+    <img class="plot" src="/assets/projects/body-rhi2020.webp" alt="Procedure: proprioception assessment, distance manipulation, RHI elicitation">
+    <figcaption class="fig-cap">Proprioception assessment, distance manipulation and illusion elicitation under different touch conditions.</figcaption>
+  </figure>
+  <div class="label">Abstract</div>
+  <div class="abstract">
+  <p>Sense of body ownership is an immediate and distinct experience of one’s body as belonging to oneself. While it is well-recognized that ownership feelings emerge from the integration of visual and somatosensory signals, the principles upon which they are integrated are still intensely debated. Here, we used the rubber hand illusion (RHI) to examine how the interplay of visual, tactile, and proprioceptive signals is governed depending on their spatiotemporal properties. For this purpose, the RHI was elicited in different conditions varying with respect to the extent of visuo-proprioceptive divergence (i.e., the distance between the real and fake hands) and differing in terms of the availability and spatiotemporal complexity of tactile stimulation (none, simple, or complex). We expected that the attenuating effect of distance on illusion strength will be more pronounced in the absence of touch (when proprioception gains relatively higher importance) and absent in the presence of complex tactile signals. Additionally, we hypothesized that participants with greater proprioceptive acuity – assessed using an elbow joint position discrimination task – will be less susceptible to the illusion, but only under the conditions of limited tactile stimulation. In line with our prediction, RHI was attenuated at the farthest distance only when tactile information was absent or simplified, but the attenuation was effectively prevented by the use of complex tactile stimulation – in this case, RHI was comparably vivid at both distances. However, passive proprioceptive acuity was not related to RHI strength in either of the conditions. The results indicate that complex-structured tactile signals can override the influence of proprioceptive signals in body attribution processes. These findings extend our understanding of body ownership by showing that it is primarily determined by informative cues from the most relevant sensory domains, rather than mere accumulation of multisensory evidence.</p>
+  </div>
+</section>
+
+<section class="paper">
+  <h2 class="paper-title">Proprioceptive precision and degree of visuo-proprioceptive discrepancy do not influence the strength of the rubber hand illusion</h2>
+  <div class="paper-meta"><strong>Motyka, P.</strong>, &amp; Litwin, P.</div>
+  <div class="paper-venue">Perception, 2019</div>
+  <div class="row-links">
+    <a class="badge-link" href="https://doi.org/10.1177/0301006619865189">DOI</a>
+    <a class="badge-link" href="https://github.com/Pawel-Motyka/RHI_proprioception">Code &amp; data</a>
+  </div>
+  <figure class="fig" style="max-width:760px">
+    <img class="plot" src="/assets/projects/body-rhi2019.webp" alt="Procedure: proprioception assessment, hand displacement, RHI elicitation">
+    <figcaption class="fig-cap">Proprioception assessment, displacement of the hand (far / close) and synchronous or asynchronous illusion elicitation.</figcaption>
+  </figure>
+  <div class="label">Abstract</div>
+  <div class="abstract">
+  <p>Rubber Hand Illusion (RHI) is caused by spatiotemporally congruent visuotactile stimulation which induces a sense of ownership towards a fake limb. We tested two predictions of the Bayesian bottom-up model; namely, that the strength of the illusion is inversely proportional to: 1) the distance separating hands and 2) the precision of proprioceptive signals. To manipulate distance, we displaced participants’ hands to either a position close to (8cm) or far from (24cm) the rubber hand. Before manipulation, we assessed proprioceptive abilities in a task requiring active reproduction of one’s arm’s position. Proprioceptive precision was operationalised as inversely related to the variance of the estimations. Multiple regression showed that both for subjective and physiological measures neither distance, nor proprioceptive precision, nor their interaction were predictors of illusion strength. Bayes factor analyses provided evidence for null effects. Our findings suggest the limited relevance of proprioception for the strength of visuo-haptically induced RHI.</p>
+  </div>
+</section>
+</div>
+```
