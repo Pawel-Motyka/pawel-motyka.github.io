@@ -16,6 +16,9 @@ website:
   navbar:
     title: false
     left:
+      - href: /
+        icon: house
+        aria-label: Home
       - href: publications.qmd
         text: Publications
       - href: projects.qmd

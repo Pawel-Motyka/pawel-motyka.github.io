@@ -34,23 +34,34 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 
 /* ---------- publications ---------- */
-.pub { display: grid; grid-template-columns: 3.4rem 1fr; gap: .75rem; padding: 1rem 0; border-bottom: 1px solid var(--pm-rule); }
+.pub { display: grid; grid-template-columns: 3.2rem 1fr 6.6rem; gap: .9rem; padding: .8rem 0; border-bottom: 1px solid var(--pm-rule); }
 .pub:last-child { border-bottom: none; }
 .pub-year { font-family: "Source Serif 4", Georgia, serif; color: var(--pm-muted); padding-top: .05rem; }
 .pub-title { font-weight: 600; line-height: 1.35; }
-.pub-authors { font-size: .93rem; margin-top: .2rem; }
+.pub-authors { font-size: .93rem; margin-top: .15rem; }
 .pub-authors strong { font-weight: 600; }
 .pub-venue { font-size: .93rem; color: var(--pm-muted); }
 .pub-note { font-style: normal; }
-.pub-links { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .45rem; }
+.pub-links { display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; padding-top: .15rem; }
 .badge-link {
-  font-size: .75rem; letter-spacing: .02em; padding: .08rem .5rem; border-radius: 4px;
+  font-size: .75rem; letter-spacing: .02em; padding: .08rem .5rem; border-radius: 4px; white-space: nowrap;
   border: 1px solid var(--pm-badge-border); background: var(--pm-badge-bg); color: var(--pm-badge-fg);
 }
 .badge-link:hover { text-decoration: none; filter: brightness(0.96); }
 @media (max-width: 575px) {
   .pub { grid-template-columns: 1fr; gap: .15rem; }
+  .pub-links { flex-direction: row; flex-wrap: wrap; align-items: center; padding-top: .35rem; }
 }
+
+/* ---------- conference contributions ---------- */
+.talk-list { font-size: .86rem; line-height: 1.45; }
+.talk { display: grid; grid-template-columns: 3.2rem 1fr; gap: .9rem; padding: .45rem 0; }
+.talk-year { font-family: "Source Serif 4", Georgia, serif; color: var(--pm-muted); }
+.talk-title { font-weight: 600; }
+.talk strong { font-weight: 600; }
+.talk em { color: var(--pm-muted); }
+.talk-kind { color: var(--pm-muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; }
+@media (max-width: 575px) { .talk { grid-template-columns: 1fr; gap: 0; } }
 
 /* ---------- projects & lists ---------- */
 .project { padding: .2rem 0 .6rem; }

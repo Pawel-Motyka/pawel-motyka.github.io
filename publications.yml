@@ -66,9 +66,10 @@
   code: https://github.com/Pawel-Motyka/RHI_proprioception
 
 - title: "The effects of synchronization with either joyful or angry people on perception of an emotionally neutral person"
-  authors: "Biesaga, M., Motyka, P., & Nowak, A."
+  authors: "Biesaga, M.*, Motyka, P.*, & Nowak, A."
   year: 2018
   venue: "Social Psychological Bulletin, 13(4), e26821"
+  note: "* shared first authorship"
   doi: https://doi.org/10.32872/spb.v13i4.26821
 
 - title: "Fractality of noesis"
