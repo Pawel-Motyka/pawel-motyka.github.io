@@ -34,8 +34,8 @@ I am a Warsaw-based researcher with a background in psychology and philosophy. M
 
 **Bodily influences on exteroception.** My earlier research concerned multisensory integration: the influence of body movement on visual experience, of touch and proprioception on the sense of body ownership, and of cardiac activity on somatosensory and visual perception. Across these studies I use psychophysical methods and immersive virtual reality environments.
 
-Code and data for published studies are openly available – see [Code & data](code.qmd).
+[Code and data for published studies are openly available – see [Code & data](code.qmd).]{.small-note}
 
-## Teaching
+## Teaching {.minor}
 
 University of Warsaw: *Consciousness Science: Phenomena and Mechanisms* (seminar) and *Experimental Psychology* (classes).
