@@ -22,8 +22,6 @@ title-block-banner: false
 </div>
 ```
 
-## Bio
-
 I am a Warsaw-based researcher with a background in psychology and philosophy. My earlier work examined interactions between bodily and exteroceptive modalities in shaping perceptual experience. Currently, I develop a geometric framework modeling the stream of consciousness as a trajectory through experiential state space – exploring how the structure of transitions relates to the sense of self and time, whose distortions are a hallmark of altered states of consciousness. Two empirical lines develop in parallel with the framework: (i) deriving the state space bottom-up from dissimilarity ratings between altered states; (ii) investigating parametrically varied VR-simulated hallucinations – their subjective and physiological effects – as a non-pharmacological route to controlled sequences of altered experience. I have held research stays at the Max Planck Institute, Sussex Centre for Consciousness Science, and Hokkaido University, and teach consciousness science and experimental psychology at the University of Warsaw.
 
 ## Research Lines
