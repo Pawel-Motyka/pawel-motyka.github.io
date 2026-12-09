@@ -17,7 +17,7 @@ page-layout: full
       <div class="proj-num">Dissimilarity ratings · MDS · n = 739</div>
       <a class="proj-title stretched" href="/projects/altered-states/mds/">Mapping the space of altered states of consciousness</a>
       <div class="proj-desc"><strong>Motyka, P.</strong>, Orłowski, P., &amp; Gacka, M.</div>
-      <div class="study-links"><span class="study-open">Open study →</span><span class="ms-muted">Working manuscript · soon</span></div>
+      <div class="study-links"><span class="study-open">Open study →</span></div>
     </div>
   </div>
   <div class="study-card">

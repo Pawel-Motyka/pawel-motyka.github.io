@@ -34,7 +34,7 @@ website:
       - href: projects/sensorimotor/index.qmd
         text: "Sensorimotor influences <br>on visual awareness"
       - href: projects/cardiac/index.qmd
-        text: "Cardiac influences on <br>somatosensory and <br>visual perception"
+        text: "Cardiac influences <br>on exteroception"
       - href: projects/body-ownership/index.qmd
         text: "Proprioception and touch <br>in body ownership"
     right:
