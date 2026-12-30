@@ -79,6 +79,8 @@ body.quarto-dark .navbar .bi-house::before { background-image: url(../assets/bra
 .repo-list code { font-size: .9rem; }
 
 /* ---------- home: minor elements ---------- */
+.home-text { max-width: 40rem; }
+.home-text p { text-align: justify; hyphens: auto; }
 h2.minor { font-size: 1.05rem; margin-top: 2rem; }
 .small-note { font-size: .88rem; color: var(--pm-muted); }
 
