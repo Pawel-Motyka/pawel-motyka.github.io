@@ -125,7 +125,7 @@ main.content:has(.pm-wide) #title-block-header { display: none; }
 .badge-link.muted { opacity: .6; cursor: default; }
 .badge-link.muted:hover { filter: none; }
 .label { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--pm-muted); margin: 1.6rem 0 .45rem; }
-.abstract { max-width: 46rem; font-size: .97rem; line-height: 1.62; }
+.abstract { max-width: 40rem; text-align: justify; hyphens: auto; font-size: .97rem; line-height: 1.62; }
 .abstract p { margin-bottom: .7rem; }
 
 /* media */
